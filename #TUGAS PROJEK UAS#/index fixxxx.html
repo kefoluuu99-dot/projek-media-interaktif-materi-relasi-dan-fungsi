@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahan Ajar Interaktif: Relasi dan Fungsi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            primary: '#0284C7',
+            accent: '#F59E0B',
+            surface: '#F8FAFC',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 bg-navy text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+          <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center font-heading font-bold text-lg text-white shadow">
+            f(x)
+          </div>
+          <div>
+            <span class="font-heading font-bold text-base sm:text-lg tracking-tight block leading-none">Portal Matematika</span>
+            <span class="text-xs text-sky-300">Relasi & Fungsi • Fase D</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-1" id="desktop-nav">
+          <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition bg-primary text-white">Beranda</button>
+          <button onclick="switchTab('buku')" data-tab="buku" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">Buku Materi</button>
+          <button onclick="switchTab('video')" data-tab="video" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">Video Interaktif</button>
+          <button onclick="switchTab('modul')" data-tab="modul" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">Modul Ajar</button>
+          <button onclick="switchTab('lumi')" data-tab="lumi" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">Latihan Lumi</button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <button onclick="switchTab('beranda'); toggleMobileMenu()" data-tab="beranda" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-md text-sm font-medium bg-primary text-white">Beranda</button>
+      <button onclick="switchTab('buku'); toggleMobileMenu()" data-tab="buku" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Buku Materi</button>
+      <button onclick="switchTab('video'); toggleMobileMenu()" data-tab="video" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Video Interaktif</button>
+      <button onclick="switchTab('modul'); toggleMobileMenu()" data-tab="modul" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Modul Ajar</button>
+      <button onclick="switchTab('lumi'); toggleMobileMenu()" data-tab="lumi" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Latihan Lumi</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== 1. TAB BERANDA ==================== -->
+    <section id="tab-beranda" class="tab-content active space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-navy via-slate-900 to-sky-900 rounded-2xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+        <div class="max-w-2xl relative z-10 space-y-4">
+          <span class="inline-block bg-accent/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full">
+            Bahan Ajar Digital Interaktif
+          </span>
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold leading-tight">
+            Memahami Konsep <span class="text-sky-400">Relasi dan Fungsi</span> Secara Kontekstual
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Pelajari hubungan antarhimpunan, cara penyajiannya, hingga penerapan fungsi dalam kehidupan sehari-hari melalui buku digital, video pembelajaran, modul ajar, dan kuis interaktif.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="switchTab('buku')" class="bg-primary hover:bg-sky-500 text-white font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 text-sm">
+              Mulai Belajar
+              <span>→</span>
+            </button>
+            <button onclick="switchTab('lumi')" class="bg-white/10 hover:bg-white/20 text-white font-medium px-5 py-2.5 rounded-xl transition text-sm">
+              Langsung ke Latihan Soal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tujuan Pembelajaran & Alur Belajar -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-sky-100 text-primary flex items-center justify-center font-bold">🎯</span>
+            <h2 class="font-heading text-lg font-bold text-navy">Tujuan Pembelajaran</h2>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
+            <li>Menjelaskan pengertian <strong>relasi</strong> dan <strong>fungsi (pemetaan)</strong> dari dua himpunan yang berkaitan dengan kehidupan sehari-hari.</li>
+            <li>Menyajikan relasi dan fungsi menggunakan <strong>diagram panah</strong>, <strong>himpunan pasangan berurutan</strong>, dan <strong>diagram Kartesius</strong>.</li>
+            <li>Menentukan <strong>domain</strong> (daerah asal), <strong>kodomain</strong> (daerah kawan), dan <strong>range</strong> (daerah hasil) dari suatu fungsi.</li>
+            <li>Menyelesaikan masalah kontekstual yang berkaitan dengan nilai dan rumus fungsi.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-accent flex items-center justify-center font-bold">🗺️</span>
+            <h2 class="font-heading text-lg font-bold text-navy">Alur Belajar di Website Ini</h2>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div onclick="switchTab('buku')" class="p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-navy">1. Baca Buku Materi</p>
+                <p class="text-xs text-slate-500">Pahami konsep dasar dan contoh soal terstruktur</p>
+              </div>
+              <span class="text-primary font-bold">→</span>
+            </div>
+            <div onclick="switchTab('video')" class="p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-navy">2. Simak Video Interaktif</p>
+                <p class="text-xs text-slate-500">Visualisasi konsep dan pertanyaan refleksi</p>
+              </div>
+              <span class="text-primary font-bold">→</span>
+            </div>
+            <div onclick="switchTab('modul')" class="p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-navy">3. Eksplorasi Modul Ajar & LKPD</p>
+                <p class="text-xs text-slate-500">Panduan aktivitas belajar dan lembar kerja</p>
+              </div>
+              <span class="text-primary font-bold">→</span>
+            </div>
+            <div onclick="switchTab('lumi')" class="p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-navy">4. Uji Pemahaman via Lumi</p>
+                <p class="text-xs text-slate-500">Latihan interaktif dengan umpan balik langsung</p>
+              </div>
+              <span class="text-primary font-bold">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TAB BUKU MATERI ==================== -->
+    <section id="tab-buku" class="tab-content space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-primary">Tahap 1 • E-Book</span>
+            <h2 class="font-heading text-2xl font-bold text-navy">Buku Materi Relasi dan Fungsi</h2>
+          </div>
+          <!-- Ganti href dengan link PDF Google Drive jika ingin menyediakan opsi unduh -->
+          <a href="#" target="_blank" class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-lg transition self-start">
+            Unduh PDF Buku
+          </a>
+        </div>
+
+        <p class="text-sm text-slate-600">
+          Gunakan tampilan buku digital di bawah ini untuk membaca konsep dasar, contoh soal, dan rangkuman materi.
+        </p>
+
+        <!-- WADAH IFRAME BUKU MATERI (Heyzine Flipbook / Google Drive PDF Preview) -->
+        <div class="w-full h-[550px] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden relative">
+          <!-- GANTI src DI BAWAH INI DENGAN LINK EMBED FLIPBOOK ATAU GOOGLE DRIVE PREVIEW KAMU -->
+          <iframe 
+            src="about:blank" 
+            class="w-full h-full border-0" 
+            title="Buku Materi Relasi dan Fungsi"
+            allowfullscreen>
+          </iframe>
+          <!-- Placeholder panduan sebelum link diisi -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none bg-slate-50/90">
+            <span class="text-3xl mb-2">📖</span>
+            <p class="font-heading font-bold text-navy text-base">Area Semat (Embed) Buku Materi</p>
+            <p class="text-xs text-slate-500 max-w-md mt-1">
+              Ganti atribut <code class="bg-slate-200 px-1 rounded">src="about:blank"</code> pada tag iframe di bagian <strong>TAB BUKU MATERI</strong> dengan tautan Flipbook (Heyzine) atau link pratinjau Google Drive (<code class="bg-slate-200 px-1 rounded">.../preview</code>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Ringkasan Konsep Cepat -->
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100">
+            <h3 class="font-heading font-bold text-navy text-sm mb-1">Ingat Kembali: Relasi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Aturan yang menghubungkan anggota himpunan A ke anggota himpunan B. Satu anggota A boleh memiliki lebih dari satu pasangan di B, atau tidak memiliki pasangan sama sekali.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+            <h3 class="font-heading font-bold text-navy text-sm mb-1">Ingat Kembali: Fungsi (Pemetaan)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Relasi khusus yang memasangkan <strong>setiap</strong> anggota himpunan A (domain) dengan <strong>tepat satu</strong> anggota himpunan B (kodomain).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="switchTab('beranda')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
+          ← Sebelumnya: Beranda
+        </button>
+        <button onclick="switchTab('video')" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-sky-600 text-sm font-semibold text-white shadow transition">
+          Selanjutnya: Video Interaktif →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TAB VIDEO PEMBELAJARAN ==================== -->
+    <section id="tab-video" class="tab-content space-y-6">
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-primary">Tahap 2 • Audio Visual</span>
+          <h2 class="font-heading text-2xl font-bold text-navy">Video Pembelajaran Relasi dan Fungsi</h2>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Frame Video Lebar Penuh agar Tidak Kepotong -->
+          <div class="space-y-3">
+            <div class="w-full min-h-[260px] sm:min-h-[420px] lg:min-h-[520px] aspect-video bg-slate-950 rounded-xl overflow-hidden shadow relative">
+              <iframe 
+                class="w-full h-full border-0 block"
+                src="https://drive.google.com/file/d/1V6xZx7T4JzpTDLIZc7lGn2sJD0-9aUNk/preview" 
+                title="Video Pembelajaran Relasi dan Fungsi"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="flex justify-end">
+              <a href="https://drive.google.com/file/d/1V6xZx7T4JzpTDLIZc7lGn2sJD0-9aUNk/view?usp=drive_link"
+                 target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-semibold text-primary hover:underline">
+                Buka di Google Drive jika pemutar HP macet ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Panduan Menyimak & Pertanyaan Pemantik di Bawah Frame Video -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <h3 class="font-heading font-bold text-navy text-sm">📌 Poin Fokus Menyimak</h3>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Perhatikan perbedaan syarat antara relasi biasa dan fungsi.</li>
+                <li>Amati cara membaca pasangan berurutan dari diagram panah.</li>
+                <li>Catat cara menentukan daerah hasil (<em>range</em>) dari grafik.</li>
+              </ul>
+            </div>
+
+            <!-- Pertanyaan Refleksi Interaktif (Accordion) -->
+            <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-3">
+              <h3 class="font-heading font-bold text-navy text-sm">💡 Cek Pemahaman Cepat</h3>
+              
+              <div class="bg-white rounded-lg p-3 border border-sky-200/70">
+                <p class="text-xs font-semibold text-slate-800">1. Apakah setiap fungsi pasti merupakan relasi?</p>
+                <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs text-primary font-semibold hover:underline">
+                  Lihat Pembahasan
+                </button>
+                <p id="ans-1" class="hidden mt-2 text-xs text-slate-600 border-t pt-2">
+                  <strong>Ya.</strong> Fungsi adalah bentuk khusus dari relasi yang memiliki syarat tambahan (setiap anggota domain punya tepat satu pasangan).
+                </p>
+              </div>
+
+              <div class="bg-white rounded-lg p-3 border border-sky-200/70">
+                <p class="text-xs font-semibold text-slate-800">2. Bolehkah dua anggota domain berbeda memiliki pasangan kodomain yang sama dalam suatu fungsi?</p>
+                <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs text-primary font-semibold hover:underline">
+                  Lihat Pembahasan
+                </button>
+                <p id="ans-2" class="hidden mt-2 text-xs text-slate-600 border-t pt-2">
+                  <strong>Boleh.</strong> Syarat fungsi hanya mengatur anggota domain (tidak boleh bercabang dan tidak boleh kosong), sedangkan anggota kodomain boleh dipilih lebih dari satu kali.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="switchTab('buku')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
+          ← Sebelumnya: Buku Materi
+        </button>
+        <button onclick="switchTab('modul')" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-sky-600 text-sm font-semibold text-white shadow transition">
+          Selanjutnya: Modul Ajar →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TAB MODUL AJAR & LKPD ==================== -->
+    <section id="tab-modul" class="tab-content space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-primary">Tahap 3 • Perangkat Pembelajaran</span>
+            <h2 class="font-heading text-2xl font-bold text-navy">Modul Ajar & LKPD Interaktif</h2>
+          </div>
+          <div class="flex gap-2">
+            <!-- Ganti href dengan tautan file Modul Ajar & LKPD -->
+            <a href="#" target="_blank" class="text-xs font-semibold bg-primary hover:bg-sky-600 text-white px-3.5 py-2 rounded-lg transition">
+              Unduh Modul Ajar
+            </a>
+            <a href="#" target="_blank" class="text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white px-3.5 py-2 rounded-lg transition">
+              Unduh LKPD
+            </a>
+          </div>
+        </div>
+
+        <!-- Informasi Identitas Modul -->
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-400 block">Jenjang / Fase</span>
+            <strong class="text-navy text-sm">SMP / Fase D (Kelas VIII)</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-400 block">Model Pembelajaran</span>
+            <strong class="text-navy text-sm">Problem-Based Learning (PBL)</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-400 block">Topik Utama</span>
+            <strong class="text-navy text-sm">Relasi, Fungsi & Penyajiannya</strong>
+          </div>
+        </div>
+
+        <!-- Pratinjau Modul / LKPD -->
+        <div class="w-full h-[500px] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden relative">
+          <iframe 
+            src="about:blank" 
+            class="w-full h-full border-0" 
+            title="Pratinjau Modul Ajar dan LKPD">
+          </iframe>
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none bg-slate-50/90">
+            <span class="text-3xl mb-2">📄</span>
+            <p class="font-heading font-bold text-navy text-base">Area Pratinjau Modul Ajar / LKPD</p>
+            <p class="text-xs text-slate-500 max-w-md mt-1">
+              Sematkan tautan pratinjau Google Drive dari file Modul Ajar atau LKPD kamu di bagian ini agar dapat dibaca langsung di halaman web.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="switchTab('video')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
+          ← Sebelumnya: Video Interaktif
+        </button>
+        <button onclick="switchTab('lumi')" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-sky-600 text-sm font-semibold text-white shadow transition">
+          Selanjutnya: Latihan Lumi →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TAB LATIHAN INTERAKTIF LUMI ==================== -->
+    <section id="tab-lumi" class="tab-content space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Tahap 4 • Evaluasi Interaktif</span>
+          <h2 class="font-heading text-2xl font-bold text-navy">Kuis & Latihan Interaktif (Lumi H5P)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Kerjakan aktivitas interaktif di bawah ini untuk menguji pemahamanmu. Klik tombol <strong>Check</strong> pada setiap soal untuk melihat skor dan umpan balik secara langsung.
+          </p>
+        </div>
+
+        <!-- WADAH IFRAME SOAL INTERAKTIF LUMI -->
+        <div class="w-full min-h-[600px] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden relative">
+          <!-- GANTI src DI BAWAH INI DENGAN LINK EMBED LUMI CLOUD ATAU FILE HTML HASIL EKSPOR LUMI -->
+          <iframe 
+            src="about:blank" 
+            class="w-full h-[600px] border-0" 
+            title="Latihan Interaktif Lumi Relasi dan Fungsi"
+            allowfullscreen>
+          </iframe>
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none bg-slate-50/90">
+            <span class="text-3xl mb-2">🧩</span>
+            <p class="font-heading font-bold text-navy text-base">Area Semat (Embed) Soal Interaktif Lumi</p>
+            <p class="text-xs text-slate-500 max-w-md mt-1">
+              Setelah membuat soal di aplikasi <strong>Lumi</strong>, unggah ke Lumi Cloud (atau ekspor sebagai file HTML di folder yang sama, misal <code class="bg-slate-200 px-1 rounded">kuis-lumi.html</code>) lalu masukkan tautannya ke atribut <code class="bg-slate-200 px-1 rounded">src</code> iframe ini.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="switchTab('modul')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
+          ← Sebelumnya: Modul Ajar
+        </button>
+        <button onclick="switchTab('beranda')" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-sm font-semibold text-white shadow transition">
+          Kembali ke Beranda ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>Media Pembelajaran Interaktif • Materi <strong>Relasi dan Fungsi</strong></p>
+      <p>Dikembangkan untuk Tugas Besar Pengembangan Bahan Ajar Digital</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT NAVIGASI TAB & INTERAKSI -->
+  <script>
+    function switchTab(tabId) {
+      // Sembunyikan semua konten tab
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Tampilkan tab yang dipilih
+      const target = document.getElementById('tab-' + tabId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Perbarui status tombol navigasi desktop
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+          btn.classList.add('bg-primary', 'text-white');
+        } else {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+        }
+      });
+
+      // Perbarui status tombol navigasi mobile
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+          btn.classList.add('bg-primary', 'text-white');
+        } else {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+        }
+      });
+
+      // Gulir otomatis ke atas halaman
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
