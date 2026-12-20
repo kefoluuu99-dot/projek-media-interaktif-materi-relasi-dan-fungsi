@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Materi Interaktif: Relasi dan Fungsi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            primary: '#0284C7',
+            accent: '#F59E0B',
+            surface: '#F1F5F9',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Transisi halaman buku digital */
+    .book-page {
+      display: none;
+      transform-origin: left center;
+      animation: pageTurn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-page.active {
+      display: block;
+    }
+    @keyframes pageTurn {
+      from {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-5deg) translateX(8px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateX(0);
+      }
+    }
+    /* Latar header atas dengan aksen Batik Jlamprang dan fallback berlapis */
+    .jlamprang-header {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.91), rgba(15, 23, 42, 0.85), rgba(12, 74, 110, 0.88)),
+        url('./header-jlamprang.jpg'),
+        url('./batik-jlamprang.jpg'),
+        url('./images (1)_2.jpg'),
+        url('./images (1).jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Mencegah blok/sorotan tidak sengaja pada judul & tombol navigasi buku */
+    h1, h2, h3, h4, .nav-pill, button {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER NAVIGASI BUKU DIGITAL (AKSEN BATIK JLAMPRANG) -->
+  <header class="sticky top-0 z-40 jlamprang-header text-white border-b border-amber-400/35 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="px-2.5 py-1 rounded-md bg-amber-400 text-navy text-[11px] font-extrabold uppercase tracking-wider shrink-0 shadow-sm">
+          E-Book Kelas VIII
+        </span>
+        <div class="min-w-0">
+          <p class="font-heading font-bold text-sm sm:text-base truncate">
+            Relasi dan Fungsi
+          </p>
+          <p class="text-[11px] text-amber-200 truncate">
+            Matematika SMP/MTs Fase D • Kurikulum Merdeka
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleTocModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition">
+          Daftar Isi
+        </button>
+        <span class="px-3 py-1.5 rounded-lg bg-navy/85 border border-amber-400/40 text-xs font-bold text-amber-300" id="page-counter">
+          Halaman 1 dari 7
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigasi Cepat Antarhalaman -->
+    <nav aria-label="Navigasi Halaman Buku" class="bg-navy/75 backdrop-blur-xs border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="goToPage(0)" data-idx="0" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-amber-400 text-navy">
+          1. Sampul
+        </button>
+        <button type="button" onclick="goToPage(1)" data-idx="1" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          2. Bab 1: Relasi &amp; Fungsi
+        </button>
+        <button type="button" onclick="goToPage(2)" data-idx="2" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          3. Bab 2: Penyajian Relasi
+        </button>
+        <button type="button" onclick="goToPage(3)" data-idx="3" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          4. Bab 3: Domain, Kodomain, Range
+        </button>
+        <button type="button" onclick="goToPage(4)" data-idx="4" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          5. Bab 4: Rumus Fungsi
+        </button>
+        <button type="button" onclick="goToPage(5)" data-idx="5" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          6. Latihan Mandiri
+        </button>
+        <button type="button" onclick="goToPage(6)" data-idx="6" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          7. Daftar Rujukan
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MODAL DAFTAR ISI -->
+  <div id="toc-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="font-heading text-lg font-extrabold text-navy">Daftar Isi Buku Digital</h2>
+        <button type="button" onclick="toggleTocModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+          Tutup
+        </button>
+      </div>
+      <div class="space-y-2 text-sm">
+        <button type="button" onclick="goToPage(0); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Halaman Sampul &amp; Tujuan Pembelajaran</span>
+          <span class="text-xs font-semibold text-primary">Hal. 1</span>
+        </button>
+        <button type="button" onclick="goToPage(1); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Bab 1: Pengertian Relasi dan Fungsi (Pemetaan)</span>
+          <span class="text-xs font-semibold text-primary">Hal. 2</span>
+        </button>
+        <button type="button" onclick="goToPage(2); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Bab 2: Objek Budaya Pekalongan &amp; Penyajian Relasi</span>
+          <span class="text-xs font-semibold text-primary">Hal. 3</span>
+        </button>
+        <button type="button" onclick="goToPage(3); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Bab 3: Domain, Kodomain, dan Range Fungsi</span>
+          <span class="text-xs font-semibold text-primary">Hal. 4</span>
+        </button>
+        <button type="button" onclick="goToPage(4); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Bab 4: Rumus Fungsi f(x) = ax + b &amp; Penerapan Kontekstual</span>
+          <span class="text-xs font-semibold text-primary">Hal. 5</span>
+        </button>
+        <button type="button" onclick="goToPage(5); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Evaluasi: Latihan Mandiri Interaktif</span>
+          <span class="text-xs font-semibold text-primary">Hal. 6</span>
+        </button>
+        <button type="button" onclick="goToPage(6); toggleTocModal();" class="w-full text-left p-3 rounded-xl hover:bg-sky-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-bold text-navy">Daftar Rujukan (SIBI, GTK, dan Etnomatematika)</span>
+          <span class="text-xs font-semibold text-primary">Hal. 7</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WADAH UTAMA BUKU -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+
+      <!-- ==================== HALAMAN 1: SAMPUL BUKU ==================== -->
+      <article id="book-page-0" class="book-page active">
+        <div class="bg-gradient-to-br from-navy via-slate-900 to-sky-950 text-white p-6 sm:p-10 relative overflow-hidden">
+          <!-- Ornamen halus di sisi kanan -->
+          <div class="hidden sm:block absolute inset-y-0 right-0 w-14 opacity-20 bg-cover bg-center border-l border-amber-400/30" style="background-image: url('./header-jlamprang.jpg'), url('./batik-jlamprang.jpg');"></div>
+
+          <!-- Pojok Kiri Atas: Logo UNIKAL + Prodi Pendidikan Matematika -->
+          <div class="relative z-10 flex items-center gap-4 pb-6 border-b border-white/15">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-lg flex items-center justify-center shrink-0">
+              <img
+                src="./logo-unikal.jpg"
+                data-fallbacks="./logo unikal_2.jpg|./logo unikal.jpg"
+                alt="Logo Universitas Pekalongan"
+                class="w-full h-full object-contain"
+                onerror="handleImageFallback(this, 'svg-unikal')"
+              />
+              <!-- Fallback SVG Lambang UNIKAL -->
+              <svg id="svg-unikal" class="hidden w-full h-full" viewBox="0 0 100 100" role="img" aria-label="Logo Universitas Pekalongan">
+                <polygon points="50,5 93,28 84,84 50,95 16,84 7,28" fill="#FDE047" stroke="#0F172A" stroke-width="4"/>
+                <path d="M50 22 L66 42 L50 50 L34 42 Z" fill="#DC2626"/>
+                <rect x="46" y="48" width="8" height="22" rx="2" fill="#047857"/>
+                <path d="M26 78 Q50 70 74 78 L70 86 Q50 79 30 86 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <text x="50" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#0F172A">UNIKAL</text>
+              </svg>
+            </div>
+            <div class="space-y-0.5">
+              <p class="font-heading text-base sm:text-xl font-extrabold text-amber-300 tracking-wide uppercase">
+                PRODI PENDIDIKAN MATEMATIKA
+              </p>
+              <p class="text-sm sm:text-base font-semibold text-white">
+                Universitas Pekalongan
+              </p>
+              <p class="text-xs text-sky-200">
+                Bahan Ajar Digital Interaktif • Matematika SMP/MTs Kelas VIII
+              </p>
+            </div>
+          </div>
+
+          <!-- Konten Utama Sampul (Judul + Ilustrasi Sampul) -->
+          <div class="relative z-10 py-8 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-bold">
+                Kurikulum Merdeka • Fase D
+              </span>
+              <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+                RELASI DAN FUNGSI
+              </h1>
+              <p class="font-heading text-lg sm:text-xl font-bold text-sky-300">
+                Matematika SMP/MTs Kelas VIII
+              </p>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Pelajari konsep relasi, fungsi (pemetaan), penyajian diagram panah, himpunan pasangan berurutan, diagram Kartesius, penentuan domain hingga range, serta penerapan rumus fungsi linear secara bertahap dan interaktif.
+              </p>
+
+              <!-- Tujuan Pembelajaran Ringkas di Sampul -->
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Tujuan Pembelajaran:</p>
+                <ul class="text-xs text-slate-100 space-y-1.5 list-disc pl-4">
+                  <li>Menjelaskan pengertian relasi dan fungsi (pemetaan) dari dua himpunan dalam kehidupan sehari-hari.</li>
+                  <li>Menyajikan relasi dan fungsi dengan diagram panah, himpunan pasangan berurutan, dan diagram Kartesius.</li>
+                  <li>Menentukan domain (daerah asal), kodomain (daerah kawan), dan range (daerah hasil) fungsi.</li>
+                  <li>Menyelesaikan masalah kontekstual yang berkaitan dengan nilai dan rumus fungsi.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Ilustrasi Sampul Buku -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-full max-w-xs rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl bg-slate-900">
+                <img
+                  src="./sampul-relasi-fungsi.jpg"
+                  data-fallbacks="./batik-jlamprang.jpg|./images (1)_2.jpg"
+                  alt="Ilustrasi Sampul Buku Relasi dan Fungsi Kelas VIII"
+                  class="w-full h-auto object-cover"
+                  onerror="handleImageFallback(this, null)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Mulai Membaca -->
+          <div class="relative z-10 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-slate-300">Gunakan tombol navigasi di bawah untuk membalik halaman buku</span>
+            <button type="button" onclick="goToPage(1)" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-extrabold text-sm shadow-lg transition">
+              Mulai Membaca Bab 1 →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== HALAMAN 2: BAB 1 RELASI DAN FUNGSI ==================== -->
+      <article id="book-page-1" class="book-page p-6 sm:p-10 space-y-7">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Bab 1 • Halaman 2</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Pengertian Relasi dan Fungsi (Pemetaan)
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">Tujuan Pembelajaran 1</span>
+        </div>
+
+        <!-- A. Masalah Kontekstual -->
+        <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+          <h3 class="font-heading font-bold text-navy text-base">A. Mengamati Masalah dalam Kehidupan Sehari-hari</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Empat peserta didik SMP kelas VIII di Pekalongan bernama <strong>Rani</strong>, <strong>Bima</strong>, <strong>Sari</strong>, dan <strong>Dani</strong> berkunjung ke pusat pameran budaya daerah. Di sana terdapat stan kain batik khas Pekalongan yang menampilkan <strong>Batik Encim</strong>, <strong>Batik Liong</strong>, dan <strong>Batik Jlamprang</strong>. Rani menyukai Batik Encim dan Batik Jlamprang, Bima menyukai Batik Liong, Sari menyukai Batik Encim, sedangkan Dani menyukai Batik Jlamprang. Hubungan <em>"menyukai motif batik"</em> antara himpunan siswa dan himpunan motif batik merupakan contoh nyata dari konsep <strong>relasi</strong>.
+          </p>
+        </div>
+
+        <!-- B. Uraian Konsep SIBI -->
+        <div class="space-y-4">
+          <h3 class="font-heading font-bold text-lg text-navy">B. Definisi Relasi dan Fungsi (Pemetaan)</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
+              <p class="font-heading font-extrabold text-sky-950 text-base">1. Pengertian Relasi</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                <strong>Relasi</strong> dari himpunan A ke himpunan B adalah suatu aturan yang menghubungkan anggota-anggota himpunan A dengan anggota-anggota himpunan B. Pada relasi biasa, satu anggota himpunan A boleh memiliki lebih dari satu pasangan di himpunan B, atau tidak memiliki pasangan sama sekali.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <p class="font-heading font-extrabold text-emerald-950 text-base">2. Pengertian Fungsi (Pemetaan)</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                <strong>Fungsi</strong> (pemetaan) dari himpunan A ke himpunan B adalah relasi khusus yang memasangkan <strong>setiap</strong> anggota himpunan A dengan <strong>tepat satu</strong> anggota himpunan B. Artinya, seluruh anggota himpunan A wajib berpasangan dan tidak boleh bercabang.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Visualisasi Perbandingan Diagram Panah -->
+        <div class="space-y-4">
+          <h3 class="font-heading font-bold text-lg text-navy">C. Membedakan Fungsi dan Bukan Fungsi melalui Diagram Panah</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Amati ilustrasi perbandingan tiga diagram panah berikut untuk melihat perbedaan mendasar antara pemetaan yang merupakan <strong>fungsi</strong> dan pemetaan yang <strong>bukan fungsi</strong>:
+          </p>
+
+          <!-- Gambar Perbandingan Diagram Panah -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <img
+              src="./diagram-fungsi-vs-bukan.jpg"
+              alt="Perbandingan Diagram Panah Fungsi dan Bukan Fungsi"
+              class="w-full max-w-2xl mx-auto rounded-xl border border-slate-200 shadow-xs"
+              onerror="handleImageFallback(this, 'fallback-bab1-svg')"
+            />
+
+            <!-- Fallback SVG bila file diagram-fungsi-vs-bukan.jpg belum ditaruh di folder -->
+            <div id="fallback-bab1-svg" class="hidden grid md:grid-cols-3 gap-4">
+              <div class="p-3 rounded-xl bg-white border border-emerald-300 text-center space-y-1">
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">1. FUNGSI</span>
+                <svg viewBox="0 0 220 150" class="w-full h-auto">
+                  <ellipse cx="55" cy="80" rx="34" ry="56" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+                  <ellipse cx="165" cy="80" rx="34" ry="56" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+                  <text x="55" y="18" text-anchor="middle" font-size="11" font-weight="700">A</text>
+                  <text x="165" y="18" text-anchor="middle" font-size="11" font-weight="700">B</text>
+                  <text x="48" y="54" font-size="11" font-weight="700">1</text><circle cx="66" cy="50" r="3.5" fill="#0F172A"/>
+                  <text x="48" y="84" font-size="11" font-weight="700">2</text><circle cx="66" cy="80" r="3.5" fill="#0F172A"/>
+                  <text x="48" y="114" font-size="11" font-weight="700">3</text><circle cx="66" cy="110" r="3.5" fill="#0F172A"/>
+                  <circle cx="154" cy="50" r="3.5" fill="#0F172A"/><text x="164" y="54" font-size="11" font-weight="700">x</text>
+                  <circle cx="154" cy="80" r="3.5" fill="#0F172A"/><text x="164" y="84" font-size="11" font-weight="700">y</text>
+                  <circle cx="154" cy="110" r="3.5" fill="#0F172A"/><text x="164" y="114" font-size="11" font-weight="700">z</text>
+                  <line x1="70" y1="50" x2="149" y2="50" stroke="#0284C7" stroke-width="2"/>
+                  <line x1="70" y1="80" x2="149" y2="80" stroke="#0284C7" stroke-width="2"/>
+                  <line x1="70" y1="110" x2="149" y2="110" stroke="#0284C7" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-rose-300 text-center space-y-1">
+                <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold">2. BUKAN FUNGSI</span>
+                <svg viewBox="0 0 220 150" class="w-full h-auto">
+                  <ellipse cx="55" cy="80" rx="34" ry="56" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+                  <ellipse cx="165" cy="80" rx="34" ry="56" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+                  <text x="55" y="18" text-anchor="middle" font-size="11" font-weight="700">A</text>
+                  <text x="165" y="18" text-anchor="middle" font-size="11" font-weight="700">B</text>
+                  <text x="48" y="54" font-size="11" font-weight="700">1</text><circle cx="66" cy="50" r="3.5" fill="#DC2626"/>
+                  <text x="48" y="84" font-size="11" font-weight="700">2</text><circle cx="66" cy="80" r="3.5" fill="#0F172A"/>
+                  <text x="48" y="114" font-size="11" font-weight="700">3</text><circle cx="66" cy="110" r="3.5" fill="#0F172A"/>
+                  <circle cx="154" cy="50" r="3.5" fill="#0F172A"/><text x="164" y="54" font-size="11" font-weight="700">x</text>
+                  <circle cx="154" cy="80" r="3.5" fill="#0F172A"/><text x="164" y="84" font-size="11" font-weight="700">y</text>
+                  <circle cx="154" cy="110" r="3.5" fill="#0F172A"/><text x="164" y="114" font-size="11" font-weight="700">z</text>
+                  <line x1="70" y1="50" x2="149" y2="50" stroke="#DC2626" stroke-width="2"/>
+                  <line x1="70" y1="50" x2="149" y2="80" stroke="#DC2626" stroke-width="2"/>
+                  <line x1="70" y1="80" x2="149" y2="110" stroke="#DC2626" stroke-width="2"/>
+                  <line x1="70" y1="110" x2="149" y2="110" stroke="#DC2626" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-300 text-center space-y-1">
+                <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[11px] font-bold">3. BUKAN FUNGSI</span>
+                <svg viewBox="0 0 220 150" class="w-full h-auto">
+                  <ellipse cx="55" cy="80" rx="34" ry="56" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
+                  <ellipse cx="165" cy="80" rx="34" ry="56" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                  <text x="55" y="18" text-anchor="middle" font-size="11" font-weight="700">A</text>
+                  <text x="165" y="18" text-anchor="middle" font-size="11" font-weight="700">B</text>
+                  <text x="48" y="54" font-size="11" font-weight="700">1</text><circle cx="66" cy="50" r="3.5" fill="#0F172A"/>
+                  <text x="48" y="84" font-size="11" font-weight="700">2</text><circle cx="66" cy="80" r="3.5" fill="#0F172A"/>
+                  <text x="48" y="114" font-size="11" font-weight="700">3</text><circle cx="66" cy="110" r="3.5" fill="#D97706"/>
+                  <circle cx="154" cy="50" r="3.5" fill="#0F172A"/><text x="164" y="54" font-size="11" font-weight="700">x</text>
+                  <circle cx="154" cy="80" r="3.5" fill="#0F172A"/><text x="164" y="84" font-size="11" font-weight="700">y</text>
+                  <circle cx="154" cy="110" r="3.5" fill="#0F172A"/><text x="164" y="114" font-size="11" font-weight="700">z</text>
+                  <line x1="70" y1="50" x2="149" y2="50" stroke="#D97706" stroke-width="2"/>
+                  <line x1="70" y1="80" x2="149" y2="80" stroke="#D97706" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-3 text-xs text-slate-700 pt-1">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <strong class="text-emerald-900 block mb-0.5">Gambar Kiri (Fungsi):</strong>
+                Setiap anggota himpunan A (1, 2, 3) memiliki tepat satu pasangan di himpunan B.
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <strong class="text-rose-900 block mb-0.5">Gambar Tengah (Bukan Fungsi):</strong>
+                Anggota 1 di himpunan A memiliki dua pasangan sekaligus (panah bercabang ke x dan y).
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <strong class="text-amber-900 block mb-0.5">Gambar Kanan (Bukan Fungsi):</strong>
+                Anggota 3 di himpunan A tidak memiliki pasangan sama sekali di himpunan B.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Simulator Interaktif Bab 1 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">Ayo Mencoba • Interaktif</span>
+              <h3 class="font-heading text-lg font-bold text-navy">Simulasi Pengecek Syarat Fungsi</h3>
+            </div>
+            <button type="button" onclick="resetBab1Sim()" class="text-xs font-semibold text-primary underline self-start">
+              Kembalikan ke Contoh Fungsi
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">
+            Klik tombol pasangan di bagian tengah untuk menambah atau menghapus panah dari Himpunan A ke Himpunan B, lalu perhatikan perubahan status di bawahnya.
+          </p>
+
+          <div class="grid md:grid-cols-12 gap-4 items-center bg-white p-4 rounded-xl border border-slate-200">
+            <div class="md:col-span-4 space-y-2" id="bab1-sim-a"></div>
+            <div class="md:col-span-4 space-y-1.5 max-h-52 overflow-y-auto" id="bab1-sim-controls"></div>
+            <div class="md:col-span-4 space-y-2" id="bab1-sim-b"></div>
+          </div>
+          <div id="bab1-sim-result" class="p-4 rounded-xl border text-sm font-medium"></div>
+        </div>
+      </article>
+
+      <!-- ==================== HALAMAN 3: BAB 2 OBJEK BUDAYA & PENYAJIAN RELASI ==================== -->
+      <article id="book-page-2" class="book-page p-6 sm:p-10 space-y-7">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Bab 2 • Halaman 3</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Menyajikan Relasi dan Fungsi
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Tujuan Pembelajaran 2</span>
+        </div>
+
+        <!-- A. Galeri 6 Objek Budaya Pekalongan -->
+        <div class="space-y-3">
+          <h3 class="font-heading font-bold text-lg text-navy">A. Mengenal Objek Etnomatematika Pekalongan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pembelajaran pada bab ini mengangkat enam kekayaan budaya khas Kota Pekalongan yang terbagi ke dalam dua kelompok himpunan, yaitu <strong>Himpunan Kuliner Khas</strong> dan <strong>Himpunan Motif Batik Khas</strong>:
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- 1. Pindang Tetel -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-amber-950 overflow-hidden">
+                <img
+                  src="./pindang-tetel.jpg"
+                  data-fallbacks="./images (6)_2.jpg|./images (6).jpg"
+                  alt="Pindang Tetel Khas Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Pindang Tetel')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-amber-700 block">Kuliner</span>
+                <p class="text-xs font-extrabold text-navy">Pindang Tetel</p>
+              </div>
+            </div>
+
+            <!-- 2. Nasi Megono -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-emerald-950 overflow-hidden">
+                <img
+                  src="./megono.jpg"
+                  data-fallbacks="./images (5)_2.jpg|./images (5).jpg"
+                  alt="Nasi Megono Khas Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Nasi Megono')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-amber-700 block">Kuliner</span>
+                <p class="text-xs font-extrabold text-navy">Nasi Megono</p>
+              </div>
+            </div>
+
+            <!-- 3. Soto Tauto -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-orange-950 overflow-hidden">
+                <img
+                  src="./soto-tauto.jpg"
+                  data-fallbacks="./images (4)_2.jpg|./images (4).jpg"
+                  alt="Soto Tauto Khas Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Soto Tauto')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-amber-700 block">Kuliner</span>
+                <p class="text-xs font-extrabold text-navy">Soto Tauto</p>
+              </div>
+            </div>
+
+            <!-- 4. Motif Batik Encim -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-navy overflow-hidden">
+                <img
+                  src="./batik-encim.jpg"
+                  data-fallbacks="./images (3)_2.jpg|./images (3).jpg"
+                  alt="Motif Batik Encim Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Batik Encim')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-sky-700 block">Motif Batik</span>
+                <p class="text-xs font-extrabold text-navy">Batik Encim</p>
+              </div>
+            </div>
+
+            <!-- 5. Motif Batik Liong -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-rose-950 overflow-hidden">
+                <img
+                  src="./batik-liong.jpg"
+                  data-fallbacks="./images (2)_2.jpg|./images (2).jpg"
+                  alt="Motif Batik Liong Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Batik Liong')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-sky-700 block">Motif Batik</span>
+                <p class="text-xs font-extrabold text-navy">Batik Liong</p>
+              </div>
+            </div>
+
+            <!-- 6. Motif Batik Jlamprang -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs flex flex-col">
+              <div class="h-28 bg-amber-900 overflow-hidden">
+                <img
+                  src="./batik-jlamprang.jpg"
+                  data-fallbacks="./images (1)_2.jpg|./images (1).jpg"
+                  alt="Motif Batik Jlamprang Pekalongan"
+                  class="w-full h-full object-cover"
+                  onerror="imgTextFallback(this, 'Batik Jlamprang')"
+                />
+              </div>
+              <div class="p-2.5 text-center">
+                <span class="text-[10px] font-bold uppercase text-sky-700 block">Motif Batik</span>
+                <p class="text-xs font-extrabold text-navy">Batik Jlamprang</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. Tiga Cara Penyajian Relasi dan Fungsi -->
+        <div class="space-y-4">
+          <h3 class="font-heading font-bold text-lg text-navy">B. Tiga Cara Penyajian Relasi dan Fungsi</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Sebagaimana disajikan dalam buku teks Matematika Kelas VIII, suatu relasi atau fungsi dari himpunan A ke himpunan B dapat dinyatakan dalam tiga bentuk penyajian yang saling setara, yaitu <strong>diagram panah</strong>, <strong>himpunan pasangan berurutan</strong>, dan <strong>diagram Kartesius</strong>. Klik tab di bawah ini untuk membandingkan ketiganya:
+          </p>
+
+          <!-- Pilihan Bentuk Penyajian -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setBab2View('panah')" id="b2-btn-panah" class="b2-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-sm">
+              1. Diagram Panah
+            </button>
+            <button type="button" onclick="setBab2View('pasangan')" id="b2-btn-pasangan" class="b2-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              2. Himpunan Pasangan Berurutan
+            </button>
+            <button type="button" onclick="setBab2View('kartesius')" id="b2-btn-kartesius" class="b2-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              3. Diagram Kartesius
+            </button>
+          </div>
+
+          <!-- Pilihan Konteks Data -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-slate-500">Pilih Konteks Data:</span>
+            <button type="button" onclick="setBab2Context('jlamprang')" id="b2-ctx-jlamprang" class="b2-ctx px-3 py-1.5 rounded-lg font-semibold bg-navy text-white">
+              Pola Batik Jlamprang (x → 4x)
+            </button>
+            <button type="button" onclick="setBab2Context('tauto')" id="b2-ctx-tauto" class="b2-ctx px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700">
+              Porsi Soto Tauto (x → 13x ribu)
+            </button>
+          </div>
+
+          <div id="bab2-display" class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70"></div>
+        </div>
+      </article>
+
+      <!-- ==================== HALAMAN 4: BAB 3 DOMAIN, KODOMAIN, DAN RANGE ==================== -->
+      <article id="book-page-3" class="book-page p-6 sm:p-10 space-y-7">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Bab 3 • Halaman 4</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Domain, Kodomain, dan Range Fungsi
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">Tujuan Pembelajaran 3</span>
+        </div>
+
+        <!-- Tiga Konsep Inti -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+            <p class="font-heading font-extrabold text-sky-950 text-base">1. Domain (Daerah Asal)</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Himpunan semua anggota pertama (himpunan A) yang menjadi asal pemetaan.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <p class="font-heading font-extrabold text-amber-950 text-base">2. Kodomain (Daerah Kawan)</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Himpunan semua anggota kedua (himpunan B) yang menjadi tujuan pemetaan.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <p class="font-heading font-extrabold text-emerald-950 text-base">3. Range (Daerah Hasil)</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Himpunan semua anggota kodomain yang mendapat pasangan dari anggota domain.
+            </p>
+          </div>
+        </div>
+
+        <!-- Diagram Panah Oval Standar dengan Gambar & Label Kuliner di Domain -->
+        <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-5">
+          <div>
+            <h3 class="font-heading font-bold text-lg text-navy">
+              Diagram Panah Pemetaan Makanan Khas Pekalongan ke Harga per Porsi
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Perhatikan diagram panah oval standar berikut. Bagian <strong>Domain</strong> memuat gambar sekaligus label nama makanan khas Pekalongan (<strong>Pindang Tetel</strong>, <strong>Megono</strong>, dan <strong>Soto Tauto</strong>) yang dipetakan ke daftar harga pada <strong>Kodomain</strong>:
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <!-- Diagram Panah Oval dengan Foto + Label di Domain -->
+            <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4">
+              <div class="grid grid-cols-12 items-center gap-2">
+                <!-- Oval Kiri: Domain -->
+                <div class="col-span-6">
+                  <p class="text-center font-heading font-extrabold text-sky-800 text-xs sm:text-sm mb-2">
+                    Domain (Himpunan A)
+                  </p>
+                  <div class="rounded-[999px] border-2 border-sky-600 bg-sky-50/80 px-3.5 py-6 space-y-4 shadow-inner">
+                    <!-- Pindang Tetel -->
+                    <div class="flex items-center justify-between gap-2 bg-white rounded-full p-1.5 pl-2 pr-3 border border-sky-200 shadow-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <img
+                          src="./pindang-tetel.jpg"
+                          data-fallbacks="./images (6)_2.jpg|./images (6).jpg"
+                          alt="Pindang Tetel"
+                          class="w-10 h-10 rounded-full object-cover border border-slate-300 shrink-0"
+                          onerror="this.style.display='none'"
+                        />
+                        <span class="text-xs font-bold text-navy truncate">Pindang Tetel</span>
+                      </div>
+                      <span class="w-2.5 h-2.5 rounded-full bg-navy shrink-0"></span>
+                    </div>
+
+                    <!-- Megono -->
+                    <div class="flex items-center justify-between gap-2 bg-white rounded-full p-1.5 pl-2 pr-3 border border-sky-200 shadow-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <img
+                          src="./megono.jpg"
+                          data-fallbacks="./images (5)_2.jpg|./images (5).jpg"
+                          alt="Megono"
+                          class="w-10 h-10 rounded-full object-cover border border-slate-300 shrink-0"
+                          onerror="this.style.display='none'"
+                        />
+                        <span class="text-xs font-bold text-navy truncate">Megono</span>
+                      </div>
+                      <span class="w-2.5 h-2.5 rounded-full bg-navy shrink-0"></span>
+                    </div>
+
+                    <!-- Soto Tauto -->
+                    <div class="flex items-center justify-between gap-2 bg-white rounded-full p-1.5 pl-2 pr-3 border border-sky-200 shadow-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <img
+                          src="./soto-tauto.jpg"
+                          data-fallbacks="./images (4)_2.jpg|./images (4).jpg"
+                          alt="Soto Tauto"
+                          class="w-10 h-10 rounded-full object-cover border border-slate-300 shrink-0"
+                          onerror="this.style.display='none'"
+                        />
+                        <span class="text-xs font-bold text-navy truncate">Soto Tauto</span>
+                      </div>
+                      <span class="w-2.5 h-2.5 rounded-full bg-navy shrink-0"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panah Penghubung -->
+                <div class="col-span-2 flex flex-col items-center">
+                  <span class="text-[11px] font-bold text-primary mb-2">harga</span>
+                  <svg viewBox="0 0 80 220" class="w-full h-52" role="img" aria-label="Anak panah pemetaan harga">
+                    <defs>
+                      <marker id="std-arrow-b3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L7,3 z" fill="#0284C7"/>
+                      </marker>
+                    </defs>
+                    <!-- Pindang Tetel -> Rp 12.000 -->
+                    <line x1="2" y1="36" x2="74" y2="30" stroke="#0284C7" stroke-width="2.2" marker-end="url(#std-arrow-b3)"/>
+                    <!-- Megono -> Rp 10.000 -->
+                    <line x1="2" y1="110" x2="74" y2="76" stroke="#0284C7" stroke-width="2.2" marker-end="url(#std-arrow-b3)"/>
+                    <!-- Soto Tauto -> Rp 13.000 -->
+                    <line x1="2" y1="184" x2="74" y2="122" stroke="#0284C7" stroke-width="2.2" marker-end="url(#std-arrow-b3)"/>
+                  </svg>
+                </div>
+
+                <!-- Oval Kanan: Kodomain -->
+                <div class="col-span-4">
+                  <p class="text-center font-heading font-extrabold text-emerald-800 text-xs sm:text-sm mb-2">
+                    Kodomain (Himpunan B)
+                  </p>
+                  <div class="rounded-[999px] border-2 border-emerald-600 bg-emerald-50/80 px-3 py-6 space-y-3.5 shadow-inner">
+                    <div class="flex items-center gap-2 bg-white rounded-full px-2.5 py-2 border border-emerald-400">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span class="text-xs font-bold text-navy">Rp 12.000</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white rounded-full px-2.5 py-2 border border-emerald-400">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span class="text-xs font-bold text-navy">Rp 10.000</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white rounded-full px-2.5 py-2 border border-emerald-400">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span class="text-xs font-bold text-navy">Rp 13.000</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 rounded-full px-2.5 py-2 border border-slate-200">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+                      <span class="text-xs font-semibold text-slate-500">Rp 20.000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hasil Penentuan Himpunan -->
+            <div class="lg:col-span-5 space-y-3 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                <p class="font-bold text-sky-950">1. Domain (Daerah Asal):</p>
+                <p class="text-slate-700 mt-1">
+                  D = {Pindang Tetel, Megono, Soto Tauto}
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                <p class="font-bold text-amber-950">2. Kodomain (Daerah Kawan):</p>
+                <p class="text-slate-700 mt-1">
+                  K = {Rp 10.000, Rp 12.000, Rp 13.000, Rp 20.000}
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                <p class="font-bold text-emerald-950">3. Range (Daerah Hasil):</p>
+                <p class="text-slate-700 mt-1">
+                  R = {Rp 10.000, Rp 12.000, Rp 13.000}
+                </p>
+                <p class="text-xs text-emerald-800 mt-1.5">
+                  Catatan: Rp 20.000 merupakan anggota kodomain, tetapi bukan anggota range karena tidak ditunjuk oleh anak panah dari domain.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Lihat Ilustrasi Diagram Kuliner Tambahan -->
+          <details class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <summary class="cursor-pointer text-xs font-bold text-primary">
+              Tampilkan Versi Ilustrasi Cetak Diagram Panah Domain–Kodomain Kuliner
+            </summary>
+            <div class="pt-3">
+              <img
+                src="./diagram-domain-kuliner.jpg"
+                alt="Ilustrasi Diagram Panah Domain dan Kodomain Kuliner Pekalongan"
+                class="w-full max-w-xl mx-auto rounded-xl border border-slate-200"
+                onerror="this.parentElement.innerHTML='<p class=\'text-xs text-slate-500 text-center\'>Simpan gambar ilustrasi sebagai diagram-domain-kuliner.jpg untuk menampilkannya di sini.</p>'"
+              />
+            </div>
+          </details>
+        </div>
+
+        <!-- Latihan Interaktif Range -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <h3 class="font-heading text-lg font-bold text-navy">Ayo Berlatih: Menentukan Range dari Rumus Fungsi</h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Diketahui fungsi f : A → B dengan aturan <strong>f(x) = 2x + 1</strong>. Jika daerah asal A = {1, 2, 3} dan daerah kawan B = {2, 3, 4, 5, 6, 7}, pilihlah semua anggota <strong>Range</strong> yang tepat:
+          </p>
+          <div class="flex flex-wrap gap-2" id="bab3-range-options"></div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="checkBab3Range()" class="px-4 py-2 rounded-xl bg-primary hover:bg-sky-600 text-white text-xs sm:text-sm font-bold transition">
+              Periksa Jawaban
+            </button>
+            <button type="button" onclick="resetBab3Range()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700">
+              Ulangi
+            </button>
+          </div>
+          <div id="bab3-range-feedback" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+        </div>
+      </article>
+
+      <!-- ==================== HALAMAN 5: BAB 4 RUMUS FUNGSI & PENERAPAN KONTEKSTUAL ==================== -->
+      <article id="book-page-4" class="book-page p-6 sm:p-10 space-y-7">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Bab 4 • Halaman 5</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Nilai dan Rumus Fungsi Linear
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-bold">Tujuan Pembelajaran 4</span>
+        </div>
+
+        <!-- A. Bentuk Umum Rumus Fungsi -->
+        <div class="space-y-3">
+          <h3 class="font-heading font-bold text-lg text-navy">A. Notasi dan Bentuk Umum Rumus Fungsi</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Suatu fungsi linear <strong>f</strong> yang memetakan setiap anggota <strong>x</strong> ke <strong>ax + b</strong> dinyatakan dalam notasi dan rumus fungsi berikut:
+          </p>
+          <div class="p-4 rounded-xl bg-navy text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs text-sky-300 uppercase font-bold block">Notasi Fungsi</span>
+              <span class="font-mono text-base sm:text-lg font-bold text-amber-300">f : x → ax + b</span>
+            </div>
+            <div>
+              <span class="text-xs text-sky-300 uppercase font-bold block">Rumus Fungsi</span>
+              <span class="font-mono text-base sm:text-lg font-bold text-white">f(x) = ax + b</span>
+            </div>
+            <div class="text-xs text-slate-300 max-w-xs">
+              Dengan <strong>x</strong> sebagai variabel daerah asal, <strong>a</strong> koefisien (gradien perubahan), dan <strong>b</strong> konstanta tetap.
+            </div>
+          </div>
+        </div>
+
+        <!-- B. Contoh Soal dan Pembahasan Bertahap -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-primary text-white text-xs font-bold">Contoh 1 • Menghitung Nilai Fungsi</span>
+            <p class="text-xs sm:text-sm font-semibold text-navy">
+              Sebuah warung kuliner di Pekalongan menetapkan total biaya pemesanan Soto Tauto dengan rumus fungsi <strong>f(x) = 13.000x + 4.000</strong>, dengan x menyatakan banyaknya porsi. Tentukan total biaya untuk pemesanan 4 porsi!
+            </p>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1 text-slate-700 font-mono">
+              <p>Diketahui: f(x) = 13.000x + 4.000</p>
+              <p>Substitusi x = 4:</p>
+              <p>f(4) = 13.000(4) + 4.000</p>
+              <p>f(4) = 52.000 + 4.000 = 56.000</p>
+            </div>
+            <p class="text-xs text-emerald-800 font-semibold">
+              Jadi, total biaya untuk 4 porsi Soto Tauto adalah Rp 56.000.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">Contoh 2 • Menentukan Rumus Fungsi</span>
+            <p class="text-xs sm:text-sm font-semibold text-navy">
+              Diketahui suatu fungsi linear <strong>f(x) = ax + b</strong>. Jika nilai <strong>f(2) = 11</strong> dan <strong>f(5) = 23</strong>, tentukan nilai a, nilai b, dan rumus fungsi f(x)!
+            </p>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1 text-slate-700 font-mono">
+              <p>f(2) = 2a + b = 11  ... (persamaan 1)</p>
+              <p>f(5) = 5a + b = 23  ... (persamaan 2)</p>
+              <p>Eliminasi b: 3a = 12 → a = 4</p>
+              <p>Substitusi a = 4: 2(4) + b = 11 → b = 3</p>
+            </div>
+            <p class="text-xs text-emerald-800 font-semibold">
+              Jadi, rumus fungsi yang terbentuk adalah f(x) = 4x + 3.
+            </p>
+          </div>
+        </div>
+
+        <!-- C. Kalkulator & Tabel Nilai Fungsi Interaktif -->
+        <div class="p-5 rounded-2xl bg-sky-50/75 border border-sky-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">Eksplorasi Interaktif</span>
+              <h3 class="font-heading text-lg font-bold text-navy">Kalkulator &amp; Tabel Nilai Fungsi Otomatis</h3>
+            </div>
+            <select id="b4-preset" onchange="renderBab4Table()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-navy">
+              <option value="megono">Nasi Megono: f(x) = 10.000x + 2.000</option>
+              <option value="tauto">Soto Tauto: f(x) = 13.000x + 4.000</option>
+              <option value="jlamprang">Pola Batik Jlamprang: f(x) = 4x + 2</option>
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 items-center bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs sm:text-sm font-bold text-navy">
+                <span>Geser untuk memilih nilai x:</span>
+                <span id="b4-x-val" class="text-primary">x = 3</span>
+              </div>
+              <input type="range" id="b4-slider" min="1" max="8" value="3" oninput="renderBab4Table()" class="w-full accent-primary cursor-pointer">
+              <p class="text-xs text-slate-500" id="b4-context-note"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-navy text-white space-y-1">
+              <p class="text-xs text-sky-300 font-semibold">Proses Perhitungan:</p>
+              <p class="font-mono text-sm text-amber-300" id="b4-formula-step"></p>
+              <p class="font-heading text-xl font-extrabold" id="b4-formula-out"></p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-center">
+              <thead class="bg-slate-100 text-navy font-bold">
+                <tr>
+                  <th class="py-2.5 px-2.5 border-b">Nilai x</th>
+                  <th class="py-2.5 px-2.5 border-b">1</th>
+                  <th class="py-2.5 px-2.5 border-b">2</th>
+                  <th class="py-2.5 px-2.5 border-b">3</th>
+                  <th class="py-2.5 px-2.5 border-b">4</th>
+                  <th class="py-2.5 px-2.5 border-b">5</th>
+                  <th class="py-2.5 px-2.5 border-b">6</th>
+                  <th class="py-2.5 px-2.5 border-b">7</th>
+                  <th class="py-2.5 px-2.5 border-b">8</th>
+                </tr>
+              </thead>
+              <tbody id="b4-table-body" class="font-semibold text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== HALAMAN 6: LATIHAN MANDIRI INTERAKTIF ==================== -->
+      <article id="book-page-5" class="book-page p-6 sm:p-10 space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Evaluasi • Halaman 6</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Latihan Mandiri Interaktif
+            </h2>
+          </div>
+          <button type="button" onclick="resetMasterQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+            Atur Ulang Semua Jawaban
+          </button>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Kerjakan empat soal berikut yang mencakup seluruh tujuan pembelajaran Bab 1 sampai Bab 4. Klik salah satu pilihan jawaban untuk melihat pembahasan secara langsung:
+        </p>
+
+        <div id="master-quiz-list" class="space-y-4"></div>
+      </article>
+
+      <!-- ==================== HALAMAN 7: DAFTAR RUJUKAN ==================== -->
+      <article id="book-page-6" class="book-page p-6 sm:p-10 space-y-6">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Daftar Pustaka • Halaman 7</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
+              Daftar Rujukan dan Sumber Belajar
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">SIBI • GTK • Etnomatematika</span>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Materi pada buku digital interaktif ini disusun berdasarkan buku teks resmi Sistem Informasi Perbukuan Indonesia (SIBI), panduan Direktorat Jenderal Guru dan Tenaga Kependidikan (GTK), serta kajian etnomatematika Pekalongan:
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterRefs('all')" id="ref-all" class="ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-primary text-white">
+            Semua Rujukan (5)
+          </button>
+          <button type="button" onclick="filterRefs('sibi')" id="ref-sibi" class="ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Buku Teks SIBI
+          </button>
+          <button type="button" onclick="filterRefs('gtk')" id="ref-gtk" class="ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            GTK &amp; Kurikulum Merdeka
+          </button>
+          <button type="button" onclick="filterRefs('etno')" id="ref-etno" class="ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Etnomatematika Pekalongan
+          </button>
+        </div>
+
+        <div id="ref-cards" class="space-y-3"></div>
+      </article>
+
+      <!-- TOMBOL NAVIGASI HALAMAN BUKU (BAWAH) -->
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
+        <button type="button" id="prev-page-btn" onclick="flipPage(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 transition disabled:opacity-40 disabled:pointer-events-none">
+          ← Halaman Sebelumnya
+        </button>
+
+        <span class="text-xs font-bold text-slate-500 hidden sm:inline" id="footer-page-label">
+          Halaman 1 dari 7 • Sampul
+        </span>
+
+        <button type="button" id="next-page-btn" onclick="flipPage(1)" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-sky-600 text-xs sm:text-sm font-bold text-white shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+          Halaman Selanjutnya →
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // ==================== PENANGANAN FALLBACK GAMBAR OTOMATIS ====================
+    function handleImageFallback(img, fallbackElementId) {
+      const rawList = img.getAttribute('data-fallbacks');
+      if (rawList) {
+        const list = rawList.split('|').filter(Boolean);
+        if (list.length > 0) {
+          const nextSrc = list.shift();
+          img.setAttribute('data-fallbacks', list.join('|'));
+          img.src = nextSrc;
+          return;
+        }
+      }
+      img.classList.add('hidden');
+      if (fallbackElementId) {
+        const fallbackEl = document.getElementById(fallbackElementId);
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+      }
+    }
+
+    function imgTextFallback(img, label) {
+      const rawList = img.getAttribute('data-fallbacks');
+      if (rawList) {
+        const list = rawList.split('|').filter(Boolean);
+        if (list.length > 0) {
+          const nextSrc = list.shift();
+          img.setAttribute('data-fallbacks', list.join('|'));
+          img.src = nextSrc;
+          return;
+        }
+      }
+      const parent = img.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `<div class="w-full h-full flex items-center justify-center p-2 text-center text-xs font-bold text-amber-200">${label}</div>`;
+    }
+
+    // ==================== NAVIGASI HALAMAN BUKU ====================
+    const PAGE_TITLES = [
+      'Sampul',
+      'Bab 1: Relasi dan Fungsi',
+      'Bab 2: Penyajian Relasi dan Fungsi',
+      'Bab 3: Domain, Kodomain, dan Range',
+      'Bab 4: Rumus Fungsi Linear',
+      'Latihan Mandiri Interaktif',
+      'Daftar Rujukan'
+    ];
+    let currentIdx = 0;
+
+    function goToPage(index) {
+      if (index < 0 || index >= PAGE_TITLES.length) return;
+      currentIdx = index;
+
+      document.querySelectorAll('.book-page').forEach((pageEl, idx) => {
+        pageEl.classList.toggle('active', idx === currentIdx);
+      });
+
+      document.querySelectorAll('.nav-pill').forEach((pill, idx) => {
+        if (idx === currentIdx) {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-amber-400 text-navy';
+        } else {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10';
+        }
+      });
+
+      const humanNum = currentIdx + 1;
+      const total = PAGE_TITLES.length;
+      document.getElementById('page-counter').textContent = `Halaman ${humanNum} dari ${total}`;
+      document.getElementById('footer-page-label').textContent = `Halaman ${humanNum} dari ${total} • ${PAGE_TITLES[currentIdx]}`;
+
+      document.getElementById('prev-page-btn').disabled = currentIdx === 0;
+      document.getElementById('next-page-btn').disabled = currentIdx === total - 1;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flipPage(step) {
+      goToPage(currentIdx + step);
+    }
+
+    function toggleTocModal() {
+      document.getElementById('toc-modal').classList.toggle('hidden');
+    }
+
+    // ==================== SIMULATOR BAB 1 ====================
+    const SIM_A = ['Batik Encim', 'Batik Liong', 'Batik Jlamprang'];
+    const SIM_B = ['Rp 150.000', 'Rp 180.000', 'Rp 200.000'];
+    let simLinks = [
+      [0, 0],
+      [1, 1],
+      [2, 2]
+    ];
+
+    function resetBab1Sim() {
+      simLinks = [
+        [0, 0],
+        [1, 1],
+        [2, 2]
+      ];
+      renderBab1Sim();
+    }
+
+    function toggleSimLink(aIdx, bIdx) {
+      const found = simLinks.findIndex(([a, b]) => a === aIdx && b === bIdx);
+      if (found >= 0) {
+        simLinks.splice(found, 1);
+      } else {
+        simLinks.push([aIdx, bIdx]);
+      }
+      renderBab1Sim();
+    }
+
+    function renderBab1Sim() {
+      const elA = document.getElementById('bab1-sim-a');
+      const elCtrl = document.getElementById('bab1-sim-controls');
+      const elB = document.getElementById('bab1-sim-b');
+      const elRes = document.getElementById('bab1-sim-result');
+
+      elA.innerHTML = SIM_A.map((item, idx) => {
+        const deg = simLinks.filter(([a]) => a === idx).length;
+        return `<div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between text-xs font-bold text-navy">
+          <span>${item}</span>
+          <span class="px-2 py-0.5 rounded bg-white border border-sky-200 text-sky-800">${deg} panah</span>
+        </div>`;
+      }).join('');
+
+      elB.innerHTML = SIM_B.map((item) => `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-navy text-center">${item}</div>`).join('');
+
+      let buttonsHtml = '';
+      SIM_A.forEach((aName, aIdx) => {
+        SIM_B.forEach((bName, bIdx) => {
+          const active = simLinks.some(([a, b]) => a === aIdx && b === bIdx);
+          buttonsHtml += `<button type="button" onclick="toggleSimLink(${aIdx}, ${bIdx})" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center justify-between transition ${
+            active ? 'bg-primary text-white border-primary' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+          }">
+            <span>${aName} → ${bName}</span>
+            <span>${active ? 'Terhubung' : 'Hubungkan'}</span>
+          </button>`;
+        });
+      });
+      elCtrl.innerHTML = buttonsHtml;
+
+      const degrees = SIM_A.map((_, aIdx) => simLinks.filter(([a]) => a === aIdx).length);
+      const emptyCount = degrees.filter((d) => d === 0).length;
+      const multiCount = degrees.filter((d) => d > 1).length;
+
+      if (emptyCount === 0 && multiCount === 0) {
+        elRes.className = 'p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-sm text-emerald-950 font-semibold';
+        elRes.textContent = 'Hasil Analisis: Pemetaan ini merupakan FUNGSI karena setiap anggota himpunan A memiliki tepat satu pasangan di himpunan B.';
+      } else {
+        const notes = [];
+        if (emptyCount > 0) notes.push(`terdapat ${emptyCount} anggota himpunan A yang tidak memiliki pasangan`);
+        if (multiCount > 0) notes.push(`terdapat ${multiCount} anggota himpunan A yang memiliki lebih dari satu pasangan`);
+        elRes.className = 'p-4 rounded-xl border border-rose-300 bg-rose-50 text-sm text-rose-950 font-semibold';
+        elRes.textContent = `Hasil Analisis: Pemetaan ini adalah RELASI BIASA (Bukan Fungsi) karena ${notes.join(' dan ')}.`;
+      }
+    }
+
+    // ==================== PENYAJIAN BAB 2 ====================
+    const B2_DATASETS = {
+      jlamprang: {
+        heading: 'Pemetaan Unit Pola Batik Jlamprang ke Jumlah Elemen Simetri (x → 4x)',
+        pairs: [
+          { x: 1, y: 4, labelX: '1 unit', labelY: '4 elemen' },
+          { x: 2, y: 8, labelX: '2 unit', labelY: '8 elemen' },
+          { x: 3, y: 12, labelX: '3 unit', labelY: '12 elemen' },
+          { x: 4, y: 16, labelX: '4 unit', labelY: '16 elemen' }
+        ]
+      },
+      tauto: {
+        heading: 'Pemetaan Porsi Soto Tauto ke Harga Total dalam Ribuan Rupiah (x → 13x)',
+        pairs: [
+          { x: 1, y: 13, labelX: '1 porsi', labelY: '13 (Rp 13.000)' },
+          { x: 2, y: 26, labelX: '2 porsi', labelY: '26 (Rp 26.000)' },
+          { x: 3, y: 39, labelX: '3 porsi', labelY: '39 (Rp 39.000)' },
+          { x: 4, y: 52, labelX: '4 porsi', labelY: '52 (Rp 52.000)' }
+        ]
+      }
+    };
+
+    let b2View = 'panah';
+    let b2Ctx = 'jlamprang';
+
+    function setBab2View(v) {
+      b2View = v;
+      document.querySelectorAll('.b2-tab').forEach((btn) => {
+        btn.className = 'b2-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      document.getElementById('b2-btn-' + v).className = 'b2-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-white shadow-sm';
+      renderBab2();
+    }
+
+    function setBab2Context(c) {
+      b2Ctx = c;
+      document.querySelectorAll('.b2-ctx').forEach((btn) => {
+        btn.className = 'b2-ctx px-3 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700';
+      });
+      document.getElementById('b2-ctx-' + c).className = 'b2-ctx px-3 py-1.5 rounded-lg font-semibold bg-navy text-white';
+      renderBab2();
+    }
+
+    function renderBab2() {
+      const data = B2_DATASETS[b2Ctx];
+      const box = document.getElementById('bab2-display');
+
+      if (b2View === 'panah') {
+        box.innerHTML = `
+          <h4 class="font-heading font-bold text-navy text-base mb-4">${data.heading} — Bentuk Diagram Panah</h4>
+          <svg viewBox="0 0 460 235" class="w-full max-w-lg mx-auto h-auto bg-white rounded-2xl border border-slate-200 p-2" role="img" aria-label="Diagram panah penyajian fungsi">
+            <text x="105" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">Himpunan A</text>
+            <text x="355" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">Himpunan B</text>
+            <ellipse cx="105" cy="128" rx="68" ry="92" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.2"/>
+            <ellipse cx="355" cy="128" rx="68" ry="92" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+            <defs>
+              <marker id="b2-arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#0284C7"/>
+              </marker>
+            </defs>
+            ${data.pairs
+              .map((p, idx) => {
+                const yPos = 66 + idx * 41;
+                return `
+                  <text x="122" y="${yPos + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#0F172A">${p.labelX}</text>
+                  <circle cx="136" cy="${yPos}" r="4.5" fill="#0F172A"/>
+                  <line x1="141" y1="${yPos}" x2="318" y2="${yPos}" stroke="#0284C7" stroke-width="2" marker-end="url(#b2-arr)"/>
+                  <circle cx="324" cy="${yPos}" r="4.5" fill="#0F172A"/>
+                  <text x="334" y="${yPos + 4}" font-size="12" font-weight="700" fill="#0F172A">${p.labelY}</text>
+                `;
+              })
+              .join('')}
+          </svg>
+        `;
+      } else if (b2View === 'pasangan') {
+        const setString = data.pairs.map((p) => `(${p.x}, ${p.y})`).join(', ');
+        box.innerHTML = `
+          <h4 class="font-heading font-bold text-navy text-base mb-3">${data.heading} — Himpunan Pasangan Berurutan</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mb-3">
+            Setiap pasangan ditulis sebagai pasangan terurut <strong>(x, y)</strong> dengan x anggota himpunan A dan y anggota himpunan B:
+          </p>
+          <div class="p-4 rounded-xl bg-navy text-amber-300 font-mono text-sm sm:text-base font-bold overflow-x-auto">
+            Himpunan Pasangan Berurutan = { ${setString} }
+          </div>
+        `;
+      } else {
+        const maxY = Math.max(...data.pairs.map((p) => p.y));
+        const getY = (val) => 220 - (val / maxY) * 170;
+        const getX = (idx) => 115 + idx * 95;
+
+        box.innerHTML = `
+          <h4 class="font-heading font-bold text-navy text-base mb-3">${data.heading} — Diagram Kartesius</h4>
+          <svg viewBox="0 0 510 265" class="w-full max-w-xl mx-auto h-auto bg-white rounded-2xl border border-slate-200 p-2" role="img" aria-label="Diagram Kartesius">
+            <line x1="75" y1="220" x2="480" y2="220" stroke="#0F172A" stroke-width="2"/>
+            <line x1="75" y1="22" x2="75" y2="220" stroke="#0F172A" stroke-width="2"/>
+            <text x="478" y="244" text-anchor="end" font-size="12" font-weight="800" fill="#0F172A">Sumbu X (Asal)</text>
+            <text x="84" y="28" font-size="12" font-weight="800" fill="#0F172A">Sumbu Y (Hasil)</text>
+            ${data.pairs
+              .map((p, idx) => {
+                const cx = getX(idx);
+                const cy = getY(p.y);
+                return `
+                  <line x1="${cx}" y1="${cy}" x2="${cx}" y2="220" stroke="#94A3B8" stroke-dasharray="4 4" stroke-width="1.3"/>
+                  <line x1="75" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#94A3B8" stroke-dasharray="4 4" stroke-width="1.3"/>
+                  <circle cx="${cx}" cy="${cy}" r="6" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="${cx}" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">${p.x}</text>
+                  <text x="66" y="${cy + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#0F172A">${p.y}</text>
+                  <text x="${cx}" y="${cy - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1">(${p.x}, ${p.y})</text>
+                `;
+              })
+              .join('')}
+          </svg>
+        `;
+      }
+    }
+
+    // ==================== LATIHAN RANGE BAB 3 ====================
+    const B3_CANDIDATES = [2, 3, 4, 5, 6, 7];
+    let b3Picked = new Set();
+
+    function renderBab3Options() {
+      const container = document.getElementById('bab3-range-options');
+      container.innerHTML = B3_CANDIDATES.map((num) => {
+        const active = b3Picked.has(num);
+        return `<button type="button" onclick="toggleBab3Num(${num})" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${
+          active ? 'bg-primary text-white border-primary' : 'bg-white text-navy border-slate-300 hover:bg-slate-100'
+        }">
+          ${num}
+        </button>`;
+      }).join('');
+    }
+
+    function toggleBab3Num(num) {
+      if (b3Picked.has(num)) b3Picked.delete(num);
+      else b3Picked.add(num);
+      renderBab3Options();
+    }
+
+    function checkBab3Range() {
+      const fb = document.getElementById('bab3-range-feedback');
+      fb.classList.remove('hidden');
+      const sorted = Array.from(b3Picked).sort((a, b) => a - b);
+      const isRight = sorted.length === 3 && sorted[0] === 3 && sorted[1] === 5 && sorted[2] === 7;
+      if (isRight) {
+        fb.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-semibold';
+        fb.textContent = 'Benar! Karena f(1) = 3, f(2) = 5, dan f(3) = 7, maka Range = {3, 5, 7}.';
+      } else {
+        fb.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-semibold';
+        fb.textContent = 'Belum tepat. Hitunglah nilai f(x) = 2x + 1 untuk setiap anggota daerah asal x = 1, x = 2, dan x = 3.';
+      }
+    }
+
+    function resetBab3Range() {
+      b3Picked.clear();
+      document.getElementById('bab3-range-feedback').classList.add('hidden');
+      renderBab3Options();
+    }
+
+    // ==================== TABEL & KALKULATOR BAB 4 ====================
+    const B4_MODELS = {
+      megono: {
+        a: 10000,
+        b: 2000,
+        isMoney: true,
+        note: 'Harga Rp 10.000 per porsi Nasi Megono ditambah biaya kemasan Rp 2.000.'
+      },
+      tauto: {
+        a: 13000,
+        b: 4000,
+        isMoney: true,
+        note: 'Harga Rp 13.000 per mangkuk Soto Tauto ditambah ongkos kirim Rp 4.000.'
+      },
+      jlamprang: {
+        a: 4,
+        b: 2,
+        isMoney: false,
+        note: 'Banyaknya titik simpul motif Batik Jlamprang pada tingkat pola ke-x mengikuti rumus f(x) = 4x + 2.'
+      }
+    };
+
+    function renderBab4Table() {
+      const key = document.getElementById('b4-preset').value;
+      const x = Number(document.getElementById('b4-slider').value);
+      const m = B4_MODELS[key];
+
+      document.getElementById('b4-x-val').textContent = `x = ${x}`;
+      document.getElementById('b4-context-note').textContent = m.note;
+
+      const val = m.a * x + m.b;
+      if (m.isMoney) {
+        document.getElementById('b4-formula-step').textContent = `f(${x}) = ${m.a.toLocaleString('id-ID')}(${x}) + ${m.b.toLocaleString('id-ID')}`;
+        document.getElementById('b4-formula-out').textContent = `Rp ${val.toLocaleString('id-ID')}`;
+      } else {
+        document.getElementById('b4-formula-step').textContent = `f(${x}) = ${m.a}(${x}) + ${m.b}`;
+        document.getElementById('b4-formula-out').textContent = `${val} titik simpul`;
+      }
+
+      const cells = [1, 2, 3, 4, 5, 6, 7, 8]
+        .map((n) => {
+          const res = m.a * n + m.b;
+          const formatted = m.isMoney ? `Rp ${res.toLocaleString('id-ID')}` : `${res}`;
+          const activeClass = n === x ? 'bg-sky-100 text-primary font-extrabold ring-1 ring-inset ring-sky-300' : '';
+          return `<td class="py-2.5 px-2.5 border-t whitespace-nowrap ${activeClass}">${formatted}</td>`;
+        })
+        .join('');
+
+      document.getElementById('b4-table-body').innerHTML = `<tr><td class="py-2.5 px-2.5 border-t bg-slate-50 font-bold text-navy whitespace-nowrap">Nilai f(x)</td>${cells}</tr>`;
+    }
+
+    // ==================== EVALUASI HALAMAN 6 ====================
+    const MASTER_QUIZ = [
+      {
+        q: '1. Manakah pernyataan yang paling tepat untuk membedakan fungsi dari relasi biasa?',
+        choices: [
+          'Setiap anggota kodomain wajib memiliki tepat satu pasangan di domain',
+          'Setiap anggota domain wajib memiliki tepat satu pasangan di kodomain',
+          'Anggota domain boleh memiliki dua pasangan asalkan kodomain habis'
+        ],
+        ans: 1,
+        exp: 'Syarat fungsi adalah setiap anggota daerah asal (domain) dipasangkan dengan tepat satu anggota daerah kawan (kodomain).'
+      },
+      {
+        q: '2. Diketahui himpunan pasangan berurutan {(1, 4), (2, 8), (3, 12), (4, 16)}. Aturan relasi dari himpunan pertama ke himpunan kedua adalah...',
+        choices: ['Seperempat dari', 'Empat kali dari', 'Empat lebihnya dari'],
+        ans: 0,
+        exp: 'Karena 1 adalah seperempat dari 4, 2 adalah seperempat dari 8, dan seterusnya, maka relasi dari himpunan pertama ke kedua adalah seperempat dari.'
+      },
+      {
+        q: '3. Pada pemetaan makanan khas Pekalongan ke harga per porsi, jika anggota kodomain adalah {Rp 10.000, Rp 12.000, Rp 13.000, Rp 20.000} dan harga Rp 20.000 tidak mendapat panah, maka Range fungsi tersebut adalah...',
+        choices: [
+          '{Rp 10.000, Rp 12.000, Rp 13.000, Rp 20.000}',
+          '{Rp 10.000, Rp 12.000, Rp 13.000}',
+          '{Rp 20.000}'
+        ],
+        ans: 1,
+        exp: 'Range (daerah hasil) hanya memuat anggota kodomain yang mendapat pasangan dari domain, yaitu {Rp 10.000, Rp 12.000, Rp 13.000}.'
+      },
+      {
+        q: '4. Diketahui rumus fungsi f(x) = 5x - 3. Berapakah nilai dari f(4)?',
+        choices: ['17', '20', '23'],
+        ans: 0,
+        exp: 'Substitusikan x = 4 ke dalam rumus: f(4) = 5(4) - 3 = 20 - 3 = 17.'
+      }
+    ];
+    let masterUserAns = {};
+
+    function renderMasterQuiz() {
+      const box = document.getElementById('master-quiz-list');
+      box.innerHTML = MASTER_QUIZ.map((item, qIdx) => {
+        const picked = masterUserAns[qIdx];
+        const choicesHtml = item.choices
+          .map((choice, cIdx) => {
+            let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700';
+            if (picked !== undefined) {
+              if (cIdx === item.ans) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+              else if (cIdx === picked) cls = 'border-rose-400 bg-rose-50 text-rose-950';
+            }
+            return `<button type="button" onclick="pickMasterAns(${qIdx}, ${cIdx})" class="w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition ${cls}">
+              ${choice}
+            </button>`;
+          })
+          .join('');
+
+        const feedbackHtml =
+          picked !== undefined
+            ? `<p class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700"><strong>Pembahasan:</strong> ${item.exp}</p>`
+            : '';
+
+        return `<div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+          <p class="text-xs sm:text-sm font-bold text-navy">${item.q}</p>
+          <div class="space-y-2">${choicesHtml}</div>
+          ${feedbackHtml}
+        </div>`;
+      }).join('');
+    }
+
+    function pickMasterAns(qIdx, cIdx) {
+      masterUserAns[qIdx] = cIdx;
+      renderMasterQuiz();
+    }
+
+    function resetMasterQuiz() {
+      masterUserAns = {};
+      renderMasterQuiz();
+    }
+
+    // ==================== DAFTAR RUJUKAN HALAMAN 7 ====================
+    const REFERENCES = [
+      {
+        cat: 'sibi',
+        badge: 'Buku Teks SIBI',
+        title: 'Matematika untuk SMP dan MTs Kelas VIII (Kurikulum Merdeka)',
+        detail: 'Pusat Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan (BSKAP), Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Sistem Informasi Perbukuan Indonesia (SIBI). Bab Relasi dan Fungsi.'
+      },
+      {
+        cat: 'sibi',
+        badge: 'Buku Panduan Guru SIBI',
+        title: 'Buku Panduan Guru Matematika untuk SMP dan MTs Kelas VIII',
+        detail: 'Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Panduan alur pembelajaran, miskonsepsi pemetaan, dan asesmen formatif Relasi dan Fungsi Fase D.'
+      },
+      {
+        cat: 'gtk',
+        badge: 'GTK Kemendikbudristek',
+        title: 'Capaian Pembelajaran Matematika Fase D dan Panduan Pembelajaran dan Asesmen',
+        detail: 'Direktorat Jenderal Guru dan Tenaga Kependidikan (GTK), Kemendikbudristek. Acuan perumusan tujuan pembelajaran elemen Aljabar pada jenjang SMP.'
+      },
+      {
+        cat: 'etno',
+        badge: 'Etnomatematika Batik Pekalongan',
+        title: 'Eksplorasi Pola Geometri dan Simetri pada Motif Batik Jlamprang, Batik Encim, dan Batik Liong',
+        detail: 'Kajian etnomatematika ragam hias pesisir Kota Pekalongan sebagai konteks pengenalan himpunan, pola bilangan, dan pemetaan dalam pembelajaran matematika sekolah.'
+      },
+      {
+        cat: 'etno',
+        badge: 'Etnomatematika Kuliner Pekalongan',
+        title: 'Pemodelan Fungsi Linear Berbasis Kuliner Khas Pekalongan (Soto Tauto, Nasi Megono, dan Pindang Tetel)',
+        detail: 'Pengembangan konteks kehidupan sehari-hari masyarakat Pekalongan untuk melatih kemampuan pemodelan fungsi, tabel nilai, dan penyajian diagram.'
+      }
+    ];
+
+    function filterRefs(cat) {
+      document.querySelectorAll('.ref-filter').forEach((b) => {
+        b.className = 'ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      document.getElementById('ref-' + cat).className = 'ref-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-primary text-white';
+
+      const items = cat === 'all' ? REFERENCES : REFERENCES.filter((r) => r.cat === cat);
+      document.getElementById('ref-cards').innerHTML = items
+        .map(
+          (r) => `<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[11px] font-bold">${r.badge}</span>
+            <h3 class="font-heading font-bold text-navy text-sm sm:text-base">${r.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${r.detail}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    // Inisialisasi awal seluruh komponen buku
+    goToPage(0);
+    renderBab1Sim();
+    renderBab2();
+    renderBab3Options();
+    renderBab4Table();
+    renderMasterQuiz();
+    filterRefs('all');
+  </script>
+</body>
+</html>
