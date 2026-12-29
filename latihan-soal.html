@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Latihan Soal Relasi &amp; Fungsi — Matematika Kelas VIII</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            sogan: '#3E2723',
+            'sogan-dark': '#2A1815',
+            indigo: '#1B3B5F',
+            'indigo-dark': '#122842',
+            terakota: '#A63A3A',
+            emas: '#C59B27',
+            'emas-light': '#E5C76B',
+            krem: '#FAF6F0',
+            'krem-dark': '#F2E9DC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #3E2723;
+    }
+    .jlamprang-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C59B27' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Cpath d='M30 0v12M30 48v12M0 30h12M48 30h12M8.79 8.79l8.48 8.48M42.73 42.73l8.48 8.48M51.21 8.79l-8.48 8.48M17.27 42.73l-8.48 8.48'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .batik-divider {
+      height: 10px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='10' viewBox='0 0 40 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5 L10 0 L20 5 L30 0 L40 5 L30 10 L20 5 L10 10 Z' fill='%23C59B27' fill-opacity='0.35'/%3E%3C/svg%3E");
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-krem text-sogan font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-sogan jlamprang-pattern text-krem border-b-2 border-emas/60 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emas/20 border border-emas/50 flex items-center justify-center font-heading font-extrabold text-emas-light text-lg shadow-inner">
+          L
+        </div>
+        <div>
+          <h1 class="font-heading text-sm sm:text-base font-extrabold text-krem leading-tight">
+            Portal Latihan Soal Relasi &amp; Fungsi
+          </h1>
+          <p class="text-[11px] text-emas-light" id="header-subtitle">
+            6 Paket Soal • 60 Soal Bertingkat • Matematika Kelas VIII
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openTeacherView()" class="px-3.5 py-2 rounded-xl bg-indigo hover:bg-indigo-dark border border-emas/50 text-xs font-extrabold text-white transition">
+          Rekap Guru
+        </button>
+        <a href="./index.html" class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-emas/40 text-xs font-bold text-krem transition">
+          ← Beranda
+        </a>
+        <a href="./buku.html" class="hidden md:inline-block px-3.5 py-2 rounded-xl bg-emas hover:bg-emas-light text-sogan-dark text-xs font-extrabold transition">
+          Buka E-Book
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER PORTAL -->
+  <section id="hero-banner" class="bg-sogan jlamprang-pattern text-krem border-b border-emas/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-emas/20 border border-emas/50 text-emas-light text-xs font-bold uppercase tracking-wider">
+          Etnomatematika Pekalongan • Kurikulum Merdeka
+        </span>
+        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight text-krem">
+          Uji Pemahaman <span class="italic text-emas-light">Relasi dan Fungsi</span> Secara Bertahap
+        </h2>
+        <p class="text-sm text-krem/85 leading-relaxed">
+          Isi identitas terlebih dahulu, lalu pilih paket latihan mulai dari penguasaan konsep dasar hingga pemecahan masalah berbasis budaya dan kuliner khas Pekalongan.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap md:flex-col gap-3 shrink-0">
+        <div class="px-4 py-3 rounded-2xl bg-sogan-dark/70 border border-emas/35 text-center">
+          <span class="block text-xs text-emas-light font-semibold">Total Bank Soal</span>
+          <span class="font-heading text-2xl font-extrabold text-krem" id="total-questions-badge">60 Soal</span>
+        </div>
+        <div class="px-4 py-3 rounded-2xl bg-sogan-dark/70 border border-emas/35 text-center">
+          <span class="block text-xs text-emas-light font-semibold">Progres Selesai</span>
+          <span class="font-heading text-2xl font-extrabold text-emas-light" id="total-done-badge">0 / 6 Paket</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="batik-divider"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- 0. VIEW: FORM IDENTITAS SISWA -->
+    <section id="identity-view" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emas/35 shadow-md space-y-6">
+        <div class="text-center space-y-1.5 border-b border-emas/25 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo/10 text-indigo text-xs font-bold uppercase tracking-wider">Data Peserta</span>
+          <h3 class="font-heading text-2xl font-extrabold text-sogan">Isi Identitas Sebelum Mulai</h3>
+          <p class="text-xs sm:text-sm text-sogan/75">
+            Data ini akan otomatis dicatat bersama nilai akhirmu ke rekap Google Sheets.
+          </p>
+        </div>
+
+        <form id="identity-form" onsubmit="saveIdentity(event)" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="input-nama" class="block text-xs font-bold text-sogan uppercase tracking-wide">Nama Lengkap <span class="text-terakota">*</span></label>
+            <input type="text" id="input-nama" required placeholder="Contoh: Budi Santoso"
+              class="w-full px-4 py-3 rounded-xl border border-emas/45 bg-krem/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo text-sm font-medium text-sogan" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="input-kelas" class="block text-xs font-bold text-sogan uppercase tracking-wide">Kelas <span class="text-terakota">*</span></label>
+              <input type="text" id="input-kelas" required placeholder="Contoh: VIII A"
+                class="w-full px-4 py-3 rounded-xl border border-emas/45 bg-krem/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo text-sm font-medium text-sogan" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-absen" class="block text-xs font-bold text-sogan uppercase tracking-wide">No. Absen <span class="text-terakota">*</span></label>
+              <input type="number" id="input-absen" min="1" max="99" required placeholder="Contoh: 12"
+                class="w-full px-4 py-3 rounded-xl border border-emas/45 bg-krem/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo text-sm font-medium text-sogan" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-sm font-extrabold border border-emas/30 shadow transition">
+            Simpan &amp; Lanjut Pilih Paket →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 1. VIEW: DAFTAR PAKET SOAL -->
+    <section id="portal-view" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emas/35 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="px-3 py-1 rounded-full bg-emas/20 border border-emas/40 text-sogan font-bold">Peserta Aktif</span>
+          <span id="student-info-display" class="font-bold text-sogan">-</span>
+        </div>
+        <button type="button" onclick="editIdentity()" class="px-3.5 py-2 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold text-sogan transition">
+          Ubah Identitas
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-heading text-xl font-bold text-sogan">Pilih Paket Latihan</h3>
+          <p class="text-xs sm:text-sm text-sogan/75">Setiap paket dilengkapi pembahasan langkah demi langkah setelah selesai dikerjakan.</p>
+        </div>
+        <button type="button" onclick="resetAllProgress()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-krem-dark border border-emas/40 text-xs font-bold text-sogan transition">
+          Atur Ulang Semua Nilai
+        </button>
+      </div>
+
+      <div id="packages-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 2. VIEW: PENGERJAAN KUIS -->
+    <section id="quiz-view" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emas/35 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <span id="quiz-pkg-badge" class="inline-block px-2.5 py-0.5 rounded bg-emas/20 border border-emas/40 text-sogan text-[11px] font-bold">Paket 1</span>
+          <h3 id="quiz-pkg-title" class="font-heading text-lg sm:text-xl font-extrabold text-sogan">Judul Paket</h3>
+        </div>
+        <button type="button" onclick="backToPortal()" class="px-3.5 py-2 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold text-sogan transition">
+          ← Kembali ke Daftar Paket
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-emas/30 flex flex-wrap items-center gap-2" id="quiz-nav-dots"></div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emas/35 shadow-md space-y-6">
+        <div class="flex items-center justify-between gap-2 border-b border-emas/25 pb-3">
+          <span id="q-counter" class="text-xs font-extrabold uppercase tracking-wider text-terakota">Soal 1 dari 10</span>
+          <span id="q-level" class="px-2.5 py-0.5 rounded-full bg-indigo/10 text-indigo text-xs font-bold">Dasar</span>
+        </div>
+
+        <p id="q-text" class="text-base sm:text-lg font-bold text-sogan leading-relaxed"></p>
+        <div id="q-options" class="space-y-3"></div>
+
+        <div class="pt-5 border-t border-emas/25 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="btn-prev-q" onclick="moveQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-emas/45 bg-krem hover:bg-krem-dark text-xs sm:text-sm font-bold text-sogan transition disabled:opacity-40 disabled:pointer-events-none">
+            ← Soal Sebelumnya
+          </button>
+
+          <button type="button" id="btn-next-q" onclick="moveQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-xs sm:text-sm font-bold border border-emas/30 shadow-sm transition">
+            Soal Selanjutnya →
+          </button>
+
+          <button type="button" id="btn-submit-quiz" onclick="finishQuiz()" class="hidden px-6 py-2.5 rounded-xl bg-emas hover:bg-emas-light text-sogan-dark text-xs sm:text-sm font-extrabold shadow-md transition">
+            Selesai &amp; Lihat Pembahasan →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VIEW: HASIL & PEMBAHASAN -->
+    <section id="result-view" class="hidden space-y-6">
+      <div class="bg-sogan jlamprang-pattern text-krem rounded-3xl p-6 sm:p-10 border-2 border-emas/50 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span id="res-badge" class="inline-block px-3 py-1 rounded-full bg-emas/20 border border-emas/50 text-emas-light text-xs font-bold">Hasil Evaluasi</span>
+          <h3 id="res-title" class="font-heading text-2xl sm:text-3xl font-extrabold text-krem">Paket 1 Selesai</h3>
+          <p id="res-student" class="text-xs sm:text-sm font-semibold text-emas-light"></p>
+          <p id="res-message" class="text-sm text-krem/85 max-w-xl"></p>
+          <div id="sync-status" class="inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-xl bg-white/10 border border-emas/35 text-xs font-semibold text-krem">
+            Menyimpan nilai ke Google Sheets...
+          </div>
+        </div>
+        <div class="bg-sogan-dark/80 border border-emas/50 rounded-2xl px-8 py-5 text-center shrink-0">
+          <span class="block text-xs text-emas-light font-semibold">Nilai Akhir</span>
+          <span id="res-score" class="font-heading text-5xl font-extrabold text-emas-light">0</span>
+          <span id="res-detail" class="block text-xs text-krem/80 mt-1">Benar 0 dari 10</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="retryCurrentPackage()" class="px-5 py-2.5 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-xs sm:text-sm font-bold border border-emas/30 transition">
+          Ulangi Paket Ini
+        </button>
+        <button type="button" onclick="backToPortal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-krem-dark border border-emas/45 text-sogan text-xs sm:text-sm font-bold transition">
+          Pilih Paket Lainnya
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="font-heading text-xl font-bold text-sogan">Pembahasan Lengkap</h4>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. VIEW: GERBANG SANDI GURU (OPSI 1) -->
+    <section id="teacher-lock-view" class="hidden max-w-md mx-auto">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emas/35 shadow-md space-y-5">
+        <div class="text-center space-y-1.5 border-b border-emas/25 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo/10 text-indigo text-xs font-bold uppercase">Akses Guru • Opsi 1</span>
+          <h3 class="font-heading text-2xl font-extrabold text-sogan">Masuk Dashboard Guru</h3>
+          <p class="text-xs text-sogan/75">Masukkan sandi guru untuk membuka rekap Google Sheets, kunci jawaban, dan editor soal.</p>
+        </div>
+        <form onsubmit="unlockTeacher(event)" class="space-y-4">
+          <div>
+            <label for="teacher-pass" class="block text-xs font-bold uppercase tracking-wide mb-1">Sandi Guru</label>
+            <input type="password" id="teacher-pass" required placeholder="Masukkan sandi..."
+              class="w-full px-4 py-3 rounded-xl border border-emas/45 bg-krem/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo text-sm" />
+            <p id="pass-error" class="hidden text-xs font-bold text-terakota mt-1.5">Sandi salah. Silakan coba lagi.</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button type="submit" class="w-full py-3 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-sm font-extrabold border border-emas/30 transition">
+              Buka Dashboard Guru →
+            </button>
+            <button type="button" onclick="closeTeacherToStudent()" class="w-full py-2.5 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold text-sogan transition">
+              ← Kembali ke Halaman Siswa
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. VIEW: DASHBOARD GURU -->
+    <section id="teacher-dashboard-view" class="hidden space-y-6">
+      <!-- Bar Atas Dashboard -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emas/35 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">Mode Guru Aktif</span>
+          <h3 class="font-heading text-xl font-extrabold text-sogan mt-1">Dashboard Rekap &amp; Editor Soal</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="closeTeacherToStudent()" class="px-3.5 py-2 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold text-sogan">
+            ← Tampilan Siswa
+          </button>
+          <button type="button" onclick="lockTeacher()" class="px-3.5 py-2 rounded-xl bg-terakota hover:bg-rose-800 text-white text-xs font-bold">
+            Kunci Mode Guru
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-emas/35 shadow-sm">
+          <span class="text-xs font-semibold text-sogan/70">KKM Aktif</span>
+          <p id="stat-kkm" class="font-heading text-2xl font-extrabold text-indigo mt-1">75</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emas/35 shadow-sm">
+          <span class="text-xs font-semibold text-sogan/70">Jumlah Paket Soal</span>
+          <p id="stat-pkg-count" class="font-heading text-2xl font-extrabold text-sogan mt-1">6 Paket</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emas/35 shadow-sm">
+          <span class="text-xs font-semibold text-sogan/70">Status Bank Soal</span>
+          <p id="stat-bank" class="font-heading text-lg font-extrabold text-terakota mt-1">Bawaan</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emas/35 shadow-sm flex flex-col justify-between">
+          <span class="text-xs font-semibold text-sogan/70">Aksi Cepat Sheets</span>
+          <a id="link-sheets-tab" href="#" target="_blank" rel="noopener" class="mt-2 inline-flex items-center justify-center px-3 py-2 rounded-xl bg-sogan text-emas-light text-xs font-bold hover:bg-sogan-dark transition">
+            Buka Sheets di Tab Baru ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab Navigasi Dashboard -->
+      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-emas/35">
+        <button type="button" data-tab="rekap" onclick="switchDashTab('rekap')" class="dash-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo text-white">Rekap Nilai (Sheets)</button>
+        <button type="button" data-tab="kunci" onclick="switchDashTab('kunci')" class="dash-tab px-4 py-2 rounded-xl text-xs font-bold text-sogan hover:bg-krem">Kunci &amp; Pembahasan</button>
+        <button type="button" data-tab="editor" onclick="switchDashTab('editor')" class="dash-tab px-4 py-2 rounded-xl text-xs font-bold text-sogan hover:bg-krem">Editor Soal &amp; Paket</button>
+        <button type="button" data-tab="pengaturan" onclick="switchDashTab('pengaturan')" class="dash-tab px-4 py-2 rounded-xl text-xs font-bold text-sogan hover:bg-krem">Pengaturan Sheets</button>
+      </div>
+
+      <!-- TAB A: REKAP SHEETS -->
+      <div id="tab-rekap" class="dash-panel bg-white rounded-3xl p-5 sm:p-6 border border-emas/35 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-heading text-lg font-extrabold text-sogan">Embed Rekap Nilai per Paket</h4>
+            <p class="text-xs text-sogan/75">Pilih paket untuk berpindah tab Google Sheets di dalam halaman yang sama.</p>
+          </div>
+          <button type="button" onclick="refreshEmbed()" class="px-3.5 py-2 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold">
+            ↻ Refresh Sheet
+          </button>
+        </div>
+        <div id="pkg-switcher" class="flex flex-wrap gap-2"></div>
+        <div class="rounded-2xl overflow-hidden border border-emas/40 bg-krem/50">
+          <iframe id="sheets-iframe" src="about:blank" class="w-full h-[460px]" loading="lazy" title="Rekap Google Sheets"></iframe>
+        </div>
+        <p id="embed-hint" class="text-xs text-sogan/70"></p>
+      </div>
+
+      <!-- TAB B: KUNCI & PEMBAHASAN -->
+      <div id="tab-kunci" class="dash-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-emas/35 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h4 class="font-heading text-lg font-extrabold text-sogan">Kunci &amp; Pembahasan Cepat</h4>
+          <select id="kunci-pkg-select" onchange="renderKunci()" class="px-3 py-2 rounded-xl border border-emas/40 bg-krem text-xs font-bold"></select>
+        </div>
+        <div id="kunci-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB C: EDITOR SOAL & PAKET -->
+      <div id="tab-editor" class="dash-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-emas/35 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emas/25 pb-4">
+          <div>
+            <h4 class="font-heading text-lg font-extrabold text-sogan">Editor Soal, Opsi &amp; Paket</h4>
+            <p class="text-xs text-sogan/75">Perubahan otomatis tersimpan lokal dan bisa disinkronkan ke cloud Apps Script agar berlaku untuk semua siswa.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="syncBankToCloud()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">↑ Simpan ke Cloud</button>
+            <button type="button" onclick="fetchBankFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-xs font-bold">↓ Tarik dari Cloud</button>
+            <button type="button" onclick="resetBankDefault()" class="px-3.5 py-2 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold">Reset Bawaan</button>
+          </div>
+        </div>
+
+        <p id="cloud-sync-msg" class="text-xs font-bold text-sogan/80"></p>
+
+        <!-- Kelola Paket -->
+        <div class="p-4 rounded-2xl bg-krem/70 border border-emas/35 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold uppercase">Paket:</label>
+            <select id="ed-pkg" onchange="populateEditorQuestions()" class="px-3 py-2 rounded-xl border border-emas/40 bg-white text-xs font-bold"></select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="addNewPackage()" class="px-3 py-2 rounded-xl bg-sogan text-emas-light text-xs font-bold">+ Tambah Paket Baru</button>
+            <button type="button" onclick="deleteCurrentPackage()" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 text-xs font-bold">Hapus Paket</button>
+          </div>
+        </div>
+
+        <!-- Edit Metadata Paket & Pilih Soal -->
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Judul Paket</label>
+            <input id="ed-pkg-title" onchange="updatePkgMeta()" class="w-full px-3 py-2 rounded-xl border border-emas/40 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Level</label>
+            <select id="ed-pkg-level" onchange="updatePkgMeta()" class="w-full px-3 py-2 rounded-xl border border-emas/40 bg-krem text-xs font-bold">
+              <option value="Dasar">Dasar</option>
+              <option value="Menengah">Menengah</option>
+              <option value="Mahir">Mahir</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Deskripsi Singkat</label>
+            <input id="ed-pkg-desc" onchange="updatePkgMeta()" class="w-full px-3 py-2 rounded-xl border border-emas/40 text-xs" />
+          </div>
+        </div>
+
+        <!-- Pilih / Tambah / Hapus Soal -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-emas/20">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold uppercase">Pilih Soal:</label>
+            <select id="ed-q" onchange="loadQuestionToEditor()" class="px-3 py-2 rounded-xl border border-emas/40 bg-krem text-xs font-bold"></select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="addNewQuestion()" class="px-3 py-2 rounded-xl bg-indigo text-white text-xs font-bold">+ Tambah Soal</button>
+            <button type="button" onclick="deleteCurrentQuestion()" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 text-xs font-bold">Hapus Soal Ini</button>
+          </div>
+        </div>
+
+        <form onsubmit="saveEditedQuestion(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Teks Soal</label>
+            <textarea id="ed-text" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-emas/40 bg-krem/40 text-sm"></textarea>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold mb-1">Opsi A</label><input id="ed-opt-0" required class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Opsi B</label><input id="ed-opt-1" required class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Opsi C</label><input id="ed-opt-2" required class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Opsi D</label><input id="ed-opt-3" required class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" /></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1">Kunci Jawaban</label>
+              <select id="ed-ans" class="w-full px-3 py-2.5 rounded-xl border border-emas/40 bg-krem text-sm font-bold">
+                <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1">Pembahasan</label>
+              <input id="ed-exp" required class="w-full px-3 py-2.5 rounded-xl border border-emas/40 text-sm" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emas hover:bg-emas-light text-sogan-dark text-xs font-extrabold">Simpan Perubahan Soal</button>
+            <button type="button" onclick="exportBankJson()" class="px-4 py-2.5 rounded-xl bg-krem hover:bg-krem-dark border border-emas/40 text-xs font-bold">Salin JSON Bank Soal</button>
+            <span id="ed-status" class="text-xs font-bold text-emerald-800"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB D: PENGATURAN SHEETS -->
+      <div id="tab-pengaturan" class="dash-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-emas/35 shadow-sm space-y-4">
+        <h4 class="font-heading text-lg font-extrabold text-sogan">Pengaturan Kelas &amp; Embed Google Sheets</h4>
+        <form onsubmit="saveSettings(event)" class="space-y-4 max-w-2xl">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1">Nilai KKM</label>
+              <input type="number" id="cfg-kkm" min="0" max="100" value="75" class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase mb-1">Spreadsheet ID Google Sheets</label>
+              <input type="text" id="cfg-sheet-id" placeholder="Tempel ID dari URL spreadsheet..." class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm" />
+            </div>
+          </div>
+          <div>
+            <span class="block text-xs font-bold uppercase mb-2">GID Tiap Tab Paket (untuk switcher embed iframe)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="cfg-gids"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Catatan Guru</label>
+            <textarea id="cfg-note" rows="2" placeholder="Catatan pengingat..." class="w-full px-3 py-2 rounded-xl border border-emas/40 text-sm"></textarea>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo text-white text-xs font-extrabold">Simpan Pengaturan</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-sogan text-krem/75 border-t border-emas/30 py-6 text-center text-xs">
+    <p>Portal Latihan Soal Relasi &amp; Fungsi • Etnomatematika Pekalongan • Matematika Kelas VIII Kurikulum Merdeka</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA
+    // =========================================================================
+    const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwwSHCJvyE3mMZuK9R2E_Rz77GgPSpKqjrsAI__zty5trUvVXE4ejHhHUcBKMdbNjE/exec";
+    const TEACHER_PASS = "unikalindah123";
+
+    const STORAGE_BANK = 'rf_bank_custom_v2';
+    const STORAGE_CFG = 'rf_teacher_cfg_v2';
+
+    const DEFAULT_PACKAGES = [
+      {
+        id: 1,
+        title: 'Paket 1: Konsep Dasar Relasi',
+        level: 'Dasar',
+        desc: 'Memahami pengertian relasi, pasangan berurutan, dan aturan hubungan dua himpunan.',
+        questions: [
+          { q: 'Apa yang dimaksud dengan relasi dari himpunan A ke himpunan B?', opts: ['Aturan yang menghubungkan anggota himpunan A dengan anggota himpunan B', 'Jumlah seluruh anggota himpunan A dan B', 'Irisan antara dua himpunan yang sama', 'Himpunan bagian dari B yang kosong'], ans: 0, exp: 'Relasi adalah aturan yang memasangkan atau menghubungkan anggota-anggota himpunan A dengan anggota-anggota himpunan B.' },
+          { q: 'Jika A = {1, 2, 3} dan B = {2, 4, 6}, maka pasangan berurutan untuk relasi "setengah dari" adalah...', opts: ['{(1, 2), (2, 4), (3, 6)}', '{(2, 1), (4, 2), (6, 3)}', '{(1, 4), (2, 6), (3, 2)}', '{(1, 6), (2, 4), (3, 2)}'], ans: 0, exp: '1 setengah dari 2, 2 setengah dari 4, dan 3 setengah dari 6 sehingga {(1, 2), (2, 4), (3, 6)}.' },
+          { q: 'Manakah yang BUKAN merupakan cara menyajikan relasi?', opts: ['Diagram panah', 'Himpunan pasangan berurutan', 'Diagram Kartesius', 'Diagram batang bertumpuk'], ans: 3, exp: 'Relasi disajikan dengan diagram panah, himpunan pasangan berurutan, dan diagram Kartesius.' },
+          { q: 'Diketahui relasi {(Rani, Megono), (Bima, Soto Tauto), (Rani, Pindang Tetel)}. Banyak pasangan berurutan pada relasi tersebut adalah...', opts: ['2', '3', '4', '5'], ans: 1, exp: 'Terdapat 3 pasangan terurut di dalam tanda kurung kurawal.' },
+          { q: 'Aturan relasi dari {(2, 4), (3, 9), (4, 16)} adalah...', opts: ['Dua kali dari', 'Akar kuadrat dari', 'Lebihnya dari', 'Faktor prima dari'], ans: 1, exp: '2 adalah akar kuadrat dari 4, 3 adalah akar kuadrat dari 9, dan 4 adalah akar kuadrat dari 16.' },
+          { q: 'Dalam diagram Kartesius, anggota himpunan pertama (A) diletakkan pada sumbu...', opts: ['Vertikal (Y)', 'Horizontal (X)', 'Diagonal', 'Z'], ans: 1, exp: 'Himpunan daerah asal (A) diletakkan pada sumbu mendatar/horizontal (sumbu X).' },
+          { q: 'Diketahui A = {4, 6, 8} dan B = {2, 3, 4}. Pasangan berurutan untuk relasi "dua kali dari" adalah...', opts: ['{(4, 2), (6, 3), (8, 4)}', '{(2, 4), (3, 6), (4, 8)}', '{(4, 4), (6, 3), (8, 2)}', '{(4, 3), (6, 2), (8, 4)}'], ans: 0, exp: '4 dua kali dari 2, 6 dua kali dari 3, dan 8 dua kali dari 4.' },
+          { q: 'Pada relasi {(1, 3), (2, 4), (3, 5)}, aturan yang tepat dari himpunan pertama ke kedua adalah...', opts: ['Dua kurangnya dari', 'Dua lebihnya dari', 'Tiga kali dari', 'Setengah dari'], ans: 0, exp: '1 adalah dua kurangnya dari 3, 2 dua kurangnya dari 4, dan 3 dua kurangnya dari 5.' },
+          { q: 'Relasi "menyukai motif batik" dari himpunan siswa ke himpunan motif batik disebut relasi biasa karena...', opts: ['Satu siswa boleh menyukai lebih dari satu motif batik', 'Semua motif batik harus sama', 'Tidak boleh ada siswa yang menyukai batik', 'Hanya boleh memiliki 1 pasangan'], ans: 0, exp: 'Pada relasi biasa, satu anggota domain boleh memiliki lebih dari satu pasangan.' },
+          { q: 'Jika A = {a, b} dan B = {1, 2, 3}, banyaknya relasi mungkin dalam pasangan tertentu paling banyak adalah...', opts: ['5', '6', '8', '9'], ans: 1, exp: 'Jumlah pasangan maksimum dari A × B adalah n(A) × n(B) = 2 × 3 = 6 pasangan.' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Paket 2: Pengertian Fungsi (Pemetaan)',
+        level: 'Dasar',
+        desc: 'Membedakan fungsi dari relasi biasa berdasarkan syarat pemetaan anggota domain.',
+        questions: [
+          { q: 'Syarat utama agar relasi dari A ke B disebut fungsi (pemetaan) adalah...', opts: ['Setiap anggota A memiliki tepat satu pasangan di B', 'Setiap anggota B memiliki tepat satu pasangan di A', 'Ada anggota A yang tidak memiliki pasangan', 'Anggota A boleh memiliki dua pasangan'], ans: 0, exp: 'Definisi fungsi: setiap anggota domain (A) wajib berpasangan dengan tepat satu anggota kodomain (B).' },
+          { q: 'Manakah himpunan pasangan berurutan berikut yang merupakan FUNGSI?', opts: ['{(1, 2), (2, 3), (3, 4)}', '{(1, 2), (1, 3), (2, 4)}', '{(2, 1), (2, 2), (3, 3)}', '{(a, 1), (a, 2), (b, 3)}'], ans: 0, exp: 'Pada {(1, 2), (2, 3), (3, 4)}, tidak ada anggota pertama (x) yang berulang.' },
+          { q: 'Himpunan pasangan {(a, 1), (b, 1), (c, 1)} merupakan...', opts: ['Fungsi', 'Bukan fungsi karena pasangan di B sama', 'Relasi kosong', 'Bukan relasi'], ans: 0, exp: 'Tetap merupakan fungsi karena setiap anggota domain (a, b, c) memiliki tepat satu pasangan di B.' },
+          { q: 'Mengapa {(1, 4), (2, 5), (1, 6)} BUKAN merupakan fungsi?', opts: ['Karena angka 1 memiliki dua pasangan berbeda (4 dan 6)', 'Karena angka 4 tidak berulang', 'Karena semua angkanya positif', 'Karena jumlah pasangannya ganjil'], ans: 0, exp: 'Anggota domain 1 bercabang ke 4 dan 6, sehingga melanggar syarat tepat satu pasangan.' },
+          { q: 'Diketahui n(A) = 3 dan n(B) = 2. Banyaknya pemetaan (fungsi) yang mungkin dari A ke B adalah...', opts: ['6', '8', '9', '5'], ans: 1, exp: 'Rumus banyak pemetaan dari A ke B adalah n(B)^n(A) = 2^3 = 8.' },
+          { q: 'Jika setiap siswa dipasangkan dengan nomor induk siswa (NISN) masing-masing, maka relasi ini termasuk...', opts: ['Fungsi', 'Bukan fungsi', 'Relasi tak terdefinisi', 'Himpunan kosong'], ans: 0, exp: 'Setiap siswa pasti memiliki tepat satu NISN yang berbeda.' },
+          { q: 'Pada diagram panah, ciri suatu pemetaan BUKAN fungsi adalah...', opts: ['Ada anggota himpunan A yang memiliki dua panah keluar atau tidak memiliki panah', 'Ada anggota B yang tidak ditunjuk panah', 'Dua anggota A menuju satu anggota B yang sama', 'Semua anggota A memiliki satu panah'], ans: 0, exp: 'Pelanggaran syarat fungsi selalu terjadi di himpunan A (domain): bercabang atau kosong.' },
+          { q: 'Diketahui n(A) = 2 dan n(B) = 4. Banyaknya pemetaan dari A ke B adalah...', opts: ['8', '16', '6', '12'], ans: 1, exp: 'n(B)^n(A) = 4^2 = 16 pemetaan.' },
+          { q: 'Manakah contoh relasi sehari-hari yang selalu merupakan fungsi?', opts: ['Siswa dengan tanggal lahirnya', 'Siswa dengan makanan favoritnya', 'Siswa dengan warna kesukaannya', 'Siswa dengan hobi olahraganya'], ans: 0, exp: 'Setiap orang hanya memiliki tepat satu tanggal lahir.' },
+          { q: 'Sebuah fungsi f memetakan A = {1, 2, 3} ke B = {p, q}. Apakah semua anggota B harus mendapat pasangan?', opts: ['Tidak harus', 'Harus selalu', 'Wajib tidak ada yang berpasangan', 'Hanya p saja'], ans: 0, exp: 'Pada fungsi biasa, tidak masalah jika ada anggota kodomain (B) yang tidak mendapat pasangan.' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Paket 3: Domain, Kodomain, dan Range',
+        level: 'Menengah',
+        desc: 'Menentukan daerah asal, daerah kawan, dan daerah hasil dari berbagai bentuk fungsi.',
+        questions: [
+          { q: 'Himpunan semua anggota pertama (asal pemetaan) disebut...', opts: ['Domain', 'Kodomain', 'Range', 'Koefisien'], ans: 0, exp: 'Domain adalah daerah asal pemetaan.' },
+          { q: 'Himpunan semua anggota kodomain yang mendapat pasangan dari domain disebut...', opts: ['Domain', 'Kodomain', 'Range', 'Variabel'], ans: 2, exp: 'Range (daerah hasil) adalah himpunan bagian dari kodomain yang ditunjuk oleh domain.' },
+          { q: 'Diketahui fungsi f : {1, 2, 3} → {2, 4, 6, 8} dengan f(x) = 2x. Range fungsi tersebut adalah...', opts: ['{2, 4, 6}', '{2, 4, 6, 8}', '{1, 2, 3}', '{8}'], ans: 0, exp: 'f(1)=2, f(2)=4, f(3)=6. Maka Range = {2, 4, 6}.' },
+          { q: 'Pada fungsi {(Pindang Tetel, 12000), (Megono, 10000), (Soto Tauto, 13000)}, domainnya adalah...', opts: ['{Pindang Tetel, Megono, Soto Tauto}', '{10000, 12000, 13000}', '{12000, 13000}', '{Megono}'], ans: 0, exp: 'Domain adalah himpunan elemen pertama: {Pindang Tetel, Megono, Soto Tauto}.' },
+          { q: 'Diketahui f(x) = x + 5 dengan domain {0, 1, 2, 3}. Nilai terbesar dalam range adalah...', opts: ['5', '6', '7', '8'], ans: 3, exp: 'Nilai terbesar terjadi saat x = 3: f(3) = 3 + 5 = 8.' },
+          { q: 'Jika kodomain = {1, 2, 3, 4, 5} dan range = {2, 4}, maka anggota kodomain yang TIDAK termasuk range adalah...', opts: ['{1, 3, 5}', '{2, 4}', '{1, 2, 3}', '{3, 4, 5}'], ans: 0, exp: 'Selisih kodomain dikurangi range adalah {1, 3, 5}.' },
+          { q: 'Fungsi g(x) = 3x - 1 memiliki domain {1, 2, 3}. Range dari fungsi g adalah...', opts: ['{2, 5, 8}', '{1, 4, 7}', '{3, 6, 9}', '{2, 4, 6}'], ans: 0, exp: 'g(1)=2, g(2)=5, g(3)=8. Jadi Range = {2, 5, 8}.' },
+          { q: 'Pada pemetaan f : A → B, himpunan B selalu merupakan...', opts: ['Kodomain', 'Domain', 'Gradien', 'Konstanta'], ans: 0, exp: 'Himpunan tujuan (B) disebut kodomain atau daerah kawan.' },
+          { q: 'Diketahui f(x) = x² dengan domain {-2, -1, 0, 1, 2}. Range dari f adalah...', opts: ['{0, 1, 4}', '{-4, -1, 0, 1, 4}', '{1, 4}', '{0, 1, 2, 4}'], ans: 0, exp: '(-2)²=4, (-1)²=1, 0²=0, 1²=1, 2²=4. Anggota uniknya adalah {0, 1, 4}.' },
+          { q: 'Jika suatu fungsi memiliki domain dengan 4 anggota, paling banyak berapa anggota yang ada pada range?', opts: ['4', '2', '8', '1'], ans: 0, exp: 'Karena setiap anggota domain hanya memetakan ke tepat satu hasil, banyak anggota range maksimal sama dengan banyak anggota domain (4).' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Paket 4: Notasi & Rumus Fungsi',
+        level: 'Menengah',
+        desc: 'Menghitung nilai fungsi linear f(x) = ax + b dan menentukan bayangan suatu bilangan.',
+        questions: [
+          { q: 'Diketahui f(x) = 2x + 3. Nilai dari f(4) adalah...', opts: ['11', '9', '10', '14'], ans: 0, exp: 'f(4) = 2(4) + 3 = 8 + 3 = 11.' },
+          { q: 'Jika g(x) = 5x - 7, maka nilai g(2) adalah...', opts: ['3', '17', '2', '10'], ans: 0, exp: 'g(2) = 5(2) - 7 = 10 - 7 = 3.' },
+          { q: 'Diketahui f(x) = 3x + 2. Jika f(a) = 17, maka nilai a adalah...', opts: ['5', '6', '4', '3'], ans: 0, exp: '3a + 2 = 17 → 3a = 15 → a = 5.' },
+          { q: 'Notasi fungsi f : x → 4x - 1 jika ditulis dalam bentuk rumus fungsi adalah...', opts: ['f(x) = 4x - 1', 'f(x) = x - 4', 'y = 4 - x', 'f(4) = x - 1'], ans: 0, exp: 'Notasi f : x → 4x - 1 setara dengan rumus f(x) = 4x - 1.' },
+          { q: 'Diketahui h(x) = 10 - 2x. Nilai dari h(3) adalah...', opts: ['4', '6', '16', '2'], ans: 0, exp: 'h(3) = 10 - 2(3) = 10 - 6 = 4.' },
+          { q: 'Jika f(x) = ax + b dengan f(0) = 5, maka nilai b adalah...', opts: ['5', '0', '1', '-5'], ans: 0, exp: 'f(0) = a(0) + b = b, sehingga b = 5.' },
+          { q: 'Diketahui f(x) = 2x - 5. Nilai f(-3) adalah...', opts: ['-11', '1', '-1', '11'], ans: 0, exp: 'f(-3) = 2(-3) - 5 = -6 - 5 = -11.' },
+          { q: 'Jika f(x) = 4x + 1, maka bayangan dari 6 adalah...', opts: ['25', '24', '23', '26'], ans: 0, exp: 'Bayangan dari 6 berarti f(6) = 4(6) + 1 = 25.' },
+          { q: 'Diketahui f(x) = x² + 1. Nilai f(3) adalah...', opts: ['10', '7', '9', '8'], ans: 0, exp: 'f(3) = 3² + 1 = 9 + 1 = 10.' },
+          { q: 'Jika f(x) = 2x + 4, maka nilai x yang memenuhi f(x) = 14 adalah...', opts: ['5', '4', '6', '7'], ans: 0, exp: '2x + 4 = 14 → 2x = 10 → x = 5.' }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Paket 5: Etnomatematika Pekalongan',
+        level: 'Mahir',
+        desc: 'Penerapan relasi dan fungsi pada motif Batik Jlamprang, Encim, Liong, serta kuliner Pekalongan.',
+        questions: [
+          { q: 'Harga 1 porsi Soto Tauto adalah Rp 13.000 dengan biaya kemasan Rp 2.000 per pesanan. Rumus fungsi biaya total f(x) untuk x porsi adalah...', opts: ['f(x) = 13.000x + 2.000', 'f(x) = 2.000x + 13.000', 'f(x) = 15.000x', 'f(x) = 13.000x - 2.000'], ans: 0, exp: 'Biaya variabel Rp 13.000 per porsi ditambah biaya tetap kemasan Rp 2.000.' },
+          { q: 'Berdasarkan fungsi f(x) = 13.000x + 2.000, berapakah total harga untuk 3 porsi Soto Tauto?', opts: ['Rp 41.000', 'Rp 39.000', 'Rp 45.000', 'Rp 43.000'], ans: 0, exp: 'f(3) = 13.000(3) + 2.000 = 39.000 + 2.000 = Rp 41.000.' },
+          { q: 'Setiap 1 unit pola Batik Jlamprang memiliki 4 sumbu simetri utama. Jika ada x unit terpisah, rumus jumlah simetrinya adalah...', opts: ['f(x) = 4x', 'f(x) = x + 4', 'f(x) = 2x + 4', 'f(x) = 4x + 1'], ans: 0, exp: 'Setiap 1 unit menyumbang 4 sumbu simetri sehingga f(x) = 4x.' },
+          { q: 'Sebuah warung Nasi Megono menjual 1 porsi seharga Rp 10.000. Berapa banyak porsi yang dibeli jika total bayarnya Rp 60.000?', opts: ['6 porsi', '5 porsi', '7 porsi', '4 porsi'], ans: 0, exp: '10.000x = 60.000 → x = 6 porsi.' },
+          { q: 'Biaya pemesanan Pindang Tetel dirumuskan f(x) = 12.000x + 5.000. Berapa nilai f(4)?', opts: ['Rp 53.000', 'Rp 48.000', 'Rp 50.000', 'Rp 55.000'], ans: 0, exp: 'f(4) = 12.000(4) + 5.000 = 48.000 + 5.000 = Rp 53.000.' },
+          { q: 'Motif Batik Encim, Liong, dan Jlamprang dipetakan ke kota asalnya {Pekalongan}. Pemetaan ini termasuk...', opts: ['Fungsi konstan', 'Bukan fungsi', 'Fungsi kuadrat', 'Relasi kosong'], ans: 0, exp: 'Semua anggota domain dipetakan ke satu nilai kodomain yang sama (Pekalongan), disebut fungsi konstan.' },
+          { q: 'Seorang perajin batik memproduksi 5 kain Batik Liong per hari. Jika sudah memiliki stok awal 3 kain, rumus stok setelah x hari adalah...', opts: ['f(x) = 5x + 3', 'f(x) = 3x + 5', 'f(x) = 8x', 'f(x) = 5x - 3'], ans: 0, exp: 'Pertambahan 5 per hari ditambah stok awal 3 kain: f(x) = 5x + 3.' },
+          { q: 'Dengan rumus f(x) = 5x + 3, berapa stok kain Batik Liong setelah 6 hari?', opts: ['33 kain', '30 kain', '35 kain', '28 kain'], ans: 0, exp: 'f(6) = 5(6) + 3 = 30 + 3 = 33 kain.' },
+          { q: 'Pada pameran di Pekalongan, domain = {Pindang Tetel, Megono, Soto Tauto} dan range = {Rp 10.000, Rp 12.000, Rp 13.000}. Banyak pasangan pada fungsi ini adalah...', opts: ['3', '6', '1', '9'], ans: 0, exp: 'Karena fungsi memetakan setiap anggota domain (3 makanan) ke tepat satu harga.' },
+          { q: 'Jika f(x) = 4x + 2 menyatakan banyak titik simpul pada Batik Jlamprang tingkat ke-x, berapa titik simpul pada tingkat ke-5?', opts: ['22', '20', '18', '24'], ans: 0, exp: 'f(5) = 4(5) + 2 = 20 + 2 = 22 titik simpul.' }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Paket 6: Evaluasi Akhir & HOTS',
+        level: 'Mahir',
+        desc: 'Menentukan rumus fungsi dari dua nilai yang diketahui serta pemecahan masalah gabungan.',
+        questions: [
+          { q: 'Diketahui fungsi linear f(x) = ax + b. Jika f(2) = 11 dan f(5) = 23, maka nilai a adalah...', opts: ['4', '3', '5', '2'], ans: 0, exp: '5a + b = 23 dikurangi 2a + b = 11 menghasilkan 3a = 12 → a = 4.' },
+          { q: 'Dari soal sebelumnya (a = 4 dan 2a + b = 11), maka nilai b adalah...', opts: ['3', '2', '4', '5'], ans: 0, exp: '2(4) + b = 11 → 8 + b = 11 → b = 3.' },
+          { q: 'Rumus fungsi f(x) yang memenuhi f(2) = 11 dan f(5) = 23 adalah...', opts: ['f(x) = 4x + 3', 'f(x) = 3x + 4', 'f(x) = 4x - 3', 'f(x) = 2x + 7'], ans: 0, exp: 'Substitusi a = 4 dan b = 3 menghasilkan f(x) = 4x + 3.' },
+          { q: 'Jika f(x) = ax + b memiliki f(1) = 5 dan f(3) = 11, maka nilai f(6) adalah...', opts: ['20', '18', '22', '16'], ans: 0, exp: '2a = 6 → a = 3, b = 2. Jadi f(x) = 3x + 2, maka f(6) = 3(6) + 2 = 20.' },
+          { q: 'Banyak korespondensi satu-satu yang mungkin dari dua himpunan yang masing-masing beranggotakan 3 elemen adalah...', opts: ['6', '9', '3', '8'], ans: 0, exp: 'Rumus korespondensi satu-satu adalah n! = 3! = 3 × 2 × 1 = 6.' },
+          { q: 'Manakah syarat tambahan agar sebuah fungsi disebut korespondensi satu-satu?', opts: ['Setiap anggota B juga memiliki tepat satu pasangan di A', 'n(A) harus lebih besar dari n(B)', 'Semua anggota A menuju satu anggota B', 'Boleh ada anggota B yang kosong'], ans: 0, exp: 'Korespondensi satu-satu memasangkan setiap anggota A dan B secara tepat satu-satu.' },
+          { q: 'Diketahui f(x) = 2x - 1 dan g(x) = x + 3. Nilai dari f(4) + g(2) adalah...', opts: ['12', '11', '13', '10'], ans: 0, exp: 'f(4) = 2(4) - 1 = 7 dan g(2) = 2 + 3 = 5. Jumlahnya 7 + 5 = 12.' },
+          { q: 'Tarif ojek online dirumuskan f(x) = 3.000x + 5.000 dengan x jarak dalam km. Jika penumpang membayar Rp 26.000, berapa jarak tempuhnya?', opts: ['7 km', '6 km', '8 km', '5 km'], ans: 0, exp: '3.000x + 5.000 = 26.000 → 3.000x = 21.000 → x = 7 km.' },
+          { q: 'Diketahui f(2x + 1) = 4x + 5. Nilai dari f(5) adalah...', opts: ['13', '15', '11', '9'], ans: 0, exp: '2x + 1 = 5 → 2x = 4 → x = 2. Maka f(5) = 4(2) + 5 = 13.' },
+          { q: 'Dari 4 anggota domain dan 4 anggota kodomain, manakah yang bernilai lebih besar: banyak pemetaan atau banyak korespondensi satu-satu?', opts: ['Banyak pemetaan (256 > 24)', 'Banyak korespondensi satu-satu (24 > 256)', 'Sama besar', 'Tidak dapat ditentukan'], ans: 0, exp: 'Pemetaan = 4^4 = 256, sedangkan korespondensi satu-satu = 4! = 24.' }
+        ]
+      }
+    ];
+
+    function loadLocalBank() {
+      try {
+        const raw = localStorage.getItem(STORAGE_BANK);
+        if (!raw) return structuredClone(DEFAULT_PACKAGES);
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return structuredClone(DEFAULT_PACKAGES);
+    }
+
+    let PACKAGES = loadLocalBank();
+    const DEFAULT_CFG = {
+      kkm: 75,
+      sheetId: '1hHC-37crw287bfjLNaHVexi3jT9XwjyhwRlebfzeZSk',
+      gids: {
+        1: '1381700780',
+        2: '568745915',
+        3: '445301809',
+        4: '80286666',
+        5: '1732934685',
+        6: '784195816'
+      },
+      note: 'Arsipkan deployment Apps Script setelah periode latihan selesai.'
+    };
+
+    let cfg = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_CFG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_CFG,
+            ...parsed,
+            sheetId: parsed.sheetId || DEFAULT_CFG.sheetId,
+            gids: { ...DEFAULT_CFG.gids, ...(parsed.gids || {}) }
+          };
+        }
+      } catch (e) {}
+      return structuredClone(DEFAULT_CFG);
+    })();
+
+    let scores = JSON.parse(localStorage.getItem('rf_scores_v1') || '{}');
+    let studentData = JSON.parse(localStorage.getItem('rf_student_v1') || 'null');
+    let activePkg = null;
+    let currentQIdx = 0;
+    let userAnswers = [];
+    let teacherUnlocked = false;
+    let activeSheetPkg = 1;
+
+    function saveScores() {
+      localStorage.setItem('rf_scores_v1', JSON.stringify(scores));
+    }
+
+    function saveBankLocal() {
+      localStorage.setItem(STORAGE_BANK, JSON.stringify(PACKAGES));
+      updateHeaderBadge();
+    }
+
+    function updateHeaderBadge() {
+      const doneCount = Object.keys(scores).filter(id => PACKAGES.some(p => String(p.id) === String(id))).length;
+      const totalQ = PACKAGES.reduce((acc, p) => acc + p.questions.length, 0);
+      document.getElementById('total-done-badge').textContent = `${doneCount} / ${PACKAGES.length} Paket`;
+      document.getElementById('total-questions-badge').textContent = `${totalQ} Soal`;
+      document.getElementById('header-subtitle').textContent = `${PACKAGES.length} Paket Soal • ${totalQ} Soal Bertingkat • Matematika Kelas VIII`;
+      const statPkg = document.getElementById('stat-pkg-count');
+      if (statPkg) statPkg.textContent = `${PACKAGES.length} Paket`;
+    }
+
+    function hideAllMainViews() {
+      ['identity-view', 'portal-view', 'quiz-view', 'result-view', 'teacher-lock-view', 'teacher-dashboard-view'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function saveIdentity(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const kelas = document.getElementById('input-kelas').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      if (!nama || !kelas || !absen) return;
+      studentData = { nama, kelas, absen };
+      localStorage.setItem('rf_student_v1', JSON.stringify(studentData));
+      showPortalView();
+    }
+
+    function editIdentity() {
+      if (studentData) {
+        document.getElementById('input-nama').value = studentData.nama;
+        document.getElementById('input-kelas').value = studentData.kelas;
+        document.getElementById('input-absen').value = studentData.absen;
+      }
+      hideAllMainViews();
+      document.getElementById('hero-banner').classList.remove('hidden');
+      document.getElementById('identity-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showPortalView() {
+      hideAllMainViews();
+      document.getElementById('hero-banner').classList.remove('hidden');
+      document.getElementById('portal-view').classList.remove('hidden');
+      document.getElementById('student-info-display').textContent = `${studentData.nama} • Kelas ${studentData.kelas} • Absen ${studentData.absen}`;
+      renderPortal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPortal() {
+      updateHeaderBadge();
+      const grid = document.getElementById('packages-grid');
+      grid.innerHTML = PACKAGES.map((pkg) => {
+        const sc = scores[pkg.id];
+        const statusHtml = sc !== undefined
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">Nilai: ${sc}</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-krem border border-emas/40 text-sogan/80 text-xs font-semibold">Belum dikerjakan</span>`;
+
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-emas/35 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo/10 text-indigo text-[11px] font-bold uppercase tracking-wider">${pkg.level}</span>
+                ${statusHtml}
+              </div>
+              <h4 class="font-heading text-lg font-extrabold text-sogan leading-snug">${pkg.title}</h4>
+              <p class="text-xs sm:text-sm text-sogan/75 leading-relaxed">${pkg.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-emas/20 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-terakota">${pkg.questions.length} Soal PG</span>
+              <button type="button" onclick="startPackage(${pkg.id})" class="px-4 py-2 rounded-xl bg-indigo hover:bg-indigo-dark text-white text-xs font-bold border border-emas/30 transition">
+                ${sc !== undefined ? 'Kerjakan Ulang →' : 'Mulai Latihan →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startPackage(pkgId) {
+      if (!studentData) {
+        editIdentity();
+        return;
+      }
+      activePkg = PACKAGES.find((p) => p.id === pkgId);
+      if (!activePkg || activePkg.questions.length === 0) return;
+      currentQIdx = 0;
+      userAnswers = new Array(activePkg.questions.length).fill(null);
+
+      hideAllMainViews();
+      document.getElementById('quiz-view').classList.remove('hidden');
+      document.getElementById('quiz-pkg-badge').textContent = `Paket ${activePkg.id} • ${activePkg.level}`;
+      document.getElementById('quiz-pkg-title').textContent = activePkg.title;
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const total = activePkg.questions.length;
+      const q = activePkg.questions[currentQIdx];
+
+      document.getElementById('q-counter').textContent = `Soal ${currentQIdx + 1} dari ${total}`;
+      document.getElementById('q-level').textContent = activePkg.level;
+      document.getElementById('q-text').textContent = q.q;
+
+      const dots = document.getElementById('quiz-nav-dots');
+      dots.innerHTML = activePkg.questions.map((_, i) => {
+        const answered = userAnswers[i] !== null;
+        let cls = 'bg-krem text-sogan border-emas/35 hover:bg-krem-dark';
+        if (i === currentQIdx) cls = 'bg-sogan text-emas-light border-sogan ring-2 ring-emas/60';
+        else if (answered) cls = 'bg-indigo text-white border-indigo';
+        return `<button type="button" onclick="jumpQuestion(${i})" class="w-9 h-9 rounded-xl border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+      }).join('');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optBox = document.getElementById('q-options');
+      optBox.innerHTML = q.opts.map((opt, idx) => {
+        const selected = userAnswers[currentQIdx] === idx;
+        const cls = selected
+          ? 'border-indigo bg-indigo/10 text-indigo ring-1 ring-indigo font-bold'
+          : 'border-emas/35 bg-krem/50 hover:bg-krem-dark text-sogan';
+        return `
+          <button type="button" onclick="selectAnswer(${idx})" class="w-full p-4 rounded-2xl border text-left text-sm transition flex items-start gap-3 ${cls}">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? 'bg-indigo text-white' : 'bg-white border border-emas/40 text-sogan'}">${letters[idx]}</span>
+            <span class="leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-q').disabled = currentQIdx === 0;
+      const isLast = currentQIdx === total - 1;
+      document.getElementById('btn-next-q').classList.toggle('hidden', isLast);
+      document.getElementById('btn-submit-quiz').classList.toggle('hidden', !isLast);
+    }
+
+    function selectAnswer(idx) {
+      userAnswers[currentQIdx] = idx;
+      renderQuestion();
+    }
+
+    function jumpQuestion(i) {
+      currentQIdx = i;
+      renderQuestion();
+    }
+
+    function moveQuestion(step) {
+      const next = currentQIdx + step;
+      if (next >= 0 && next < activePkg.questions.length) {
+        currentQIdx = next;
+        renderQuestion();
+      }
+    }
+
+    function sendScoreToSheets(payload) {
+      const statusEl = document.getElementById('sync-status');
+      if (!GOOGLE_SHEETS_WEB_APP_URL || GOOGLE_SHEETS_WEB_APP_URL.includes('GANTI_DENGAN_URL')) {
+        statusEl.textContent = '⚠ URL Google Sheets belum dipasang.';
+        statusEl.className = 'inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-300/60 text-xs font-semibold text-amber-100';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Menyimpan nilai ke Google Sheets...';
+      statusEl.className = 'inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-xl bg-white/10 border border-emas/35 text-xs font-semibold text-krem';
+
+      fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.textContent = `✓ Nilai terkirim ke tab "Paket ${payload.paket}" di Google Sheets.`;
+        statusEl.className = 'inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-xs font-semibold text-emerald-100';
+      })
+      .catch(() => {
+        statusEl.textContent = '✕ Gagal mengirim nilai ke Google Sheets. Periksa koneksi internet.';
+        statusEl.className = 'inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-xl bg-rose-500/25 border border-rose-300/60 text-xs font-semibold text-rose-100';
+      });
+    }
+
+    function finishQuiz() {
+      const total = activePkg.questions.length;
+      let correct = 0;
+      activePkg.questions.forEach((q, i) => {
+        if (userAnswers[i] === q.ans) correct++;
+      });
+      const score = Math.round((correct / total) * 100);
+      scores[activePkg.id] = score;
+      saveScores();
+      updateHeaderBadge();
+
+      hideAllMainViews();
+      document.getElementById('result-view').classList.remove('hidden');
+
+      document.getElementById('res-badge').textContent = `Paket ${activePkg.id} • ${activePkg.level}`;
+      document.getElementById('res-title').textContent = activePkg.title;
+      document.getElementById('res-student').textContent = `${studentData.nama} • Kelas ${studentData.kelas} • Absen ${studentData.absen}`;
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-detail').textContent = `Benar ${correct} dari ${total} soal`;
+
+      const msg = score >= cfg.kkm
+        ? 'Luar biasa! Pemahamanmu pada paket ini sudah mencapai KKM. Lanjutkan ke paket berikutnya.'
+        : 'Tetap semangat! Pelajari kembali pembahasan setiap soal dan buka E-Book Relasi & Fungsi bila perlu.';
+      document.getElementById('res-message').textContent = msg;
+
+      sendScoreToSheets({
+        paket: activePkg.id,
+        judulPaket: activePkg.title,
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        absen: studentData.absen,
+        benar: correct,
+        totalSoal: total,
+        nilai: score
+      });
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('review-list').innerHTML = activePkg.questions.map((q, i) => {
+        const picked = userAnswers[i];
+        const isRight = picked === q.ans;
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isRight ? 'border-emerald-300' : 'border-rose-300'} space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sogan/70">Soal ${i + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isRight ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
+                ${isRight ? 'Benar' : 'Kurang Tepat'}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-sogan">${q.q}</p>
+            <div class="text-xs space-y-1">
+              <p class="text-sogan/80">Jawabanmu: <strong>${picked !== null ? letters[picked] + '. ' + q.opts[picked] : 'Tidak dijawab'}</strong></p>
+              <p class="text-emerald-800">Kunci Jawaban: <strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong></p>
+            </div>
+            <p class="p-3 rounded-xl bg-krem border border-emas/35 text-xs text-sogan/90"><strong>Pembahasan:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryCurrentPackage() {
+      if (activePkg) startPackage(activePkg.id);
+    }
+
+    function backToPortal() {
+      if (!studentData) {
+        editIdentity();
+        return;
+      }
+      showPortalView();
+    }
+
+    function resetAllProgress() {
+      if (!confirm('Atur ulang semua nilai latihan yang tersimpan di perangkat ini?')) return;
+      scores = {};
+      saveScores();
+      renderPortal();
+    }
+
+    // =========================================================================
+    // AKSES GURU & DASHBOARD (OPSI 1 + CLOUD SYNC APPS SCRIPT)
+    // =========================================================================
+    function openTeacherView() {
+      hideAllMainViews();
+      document.getElementById('hero-banner').classList.add('hidden');
+      if (teacherUnlocked) {
+        document.getElementById('teacher-dashboard-view').classList.remove('hidden');
+        initDashboard();
+      } else {
+        document.getElementById('teacher-lock-view').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeTeacherToStudent() {
+      document.getElementById('hero-banner').classList.remove('hidden');
+      if (studentData && studentData.nama && studentData.kelas && studentData.absen) {
+        showPortalView();
+      } else {
+        editIdentity();
+      }
+    }
+
+    function unlockTeacher(e) {
+      e.preventDefault();
+      const val = document.getElementById('teacher-pass').value;
+      if (val !== TEACHER_PASS) {
+        document.getElementById('pass-error').classList.remove('hidden');
+        return;
+      }
+      teacherUnlocked = true;
+      document.getElementById('pass-error').classList.add('hidden');
+      hideAllMainViews();
+      document.getElementById('teacher-dashboard-view').classList.remove('hidden');
+      initDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function lockTeacher() {
+      teacherUnlocked = false;
+      document.getElementById('teacher-pass').value = '';
+      closeTeacherToStudent();
+    }
+
+    function switchDashTab(tab) {
+      document.querySelectorAll('.dash-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.dash-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'dash-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo text-white'
+          : 'dash-tab px-4 py-2 rounded-xl text-xs font-bold text-sogan hover:bg-krem';
+      });
+    }
+
+    function initDashboard() {
+      document.getElementById('stat-kkm').textContent = cfg.kkm;
+      document.getElementById('stat-pkg-count').textContent = `${PACKAGES.length} Paket`;
+      document.getElementById('stat-bank').textContent = localStorage.getItem(STORAGE_BANK) ? 'Custom / Cloud' : 'Bawaan';
+      const baseUrl = cfg.sheetId ? `https://docs.google.com/spreadsheets/d/${cfg.sheetId}/edit` : '#';
+      document.getElementById('link-sheets-tab').href = baseUrl;
+
+      if (!PACKAGES.some(p => p.id === activeSheetPkg)) activeSheetPkg = PACKAGES[0]?.id || 1;
+      renderPkgSwitcher();
+      refreshEmbed();
+      populateSelects();
+      renderKunci();
+      loadSettingsForm();
+    }
+
+    function renderPkgSwitcher() {
+      const wrap = document.getElementById('pkg-switcher');
+      wrap.innerHTML = PACKAGES.map(p => {
+        const active = p.id === activeSheetPkg;
+        return `<button type="button" onclick="selectSheetPkg(${p.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${active ? 'bg-sogan text-emas-light border-sogan' : 'bg-krem text-sogan border-emas/40'}">Paket ${p.id}</button>`;
+      }).join('');
+    }
+
+    function selectSheetPkg(id) {
+      activeSheetPkg = id;
+      renderPkgSwitcher();
+      refreshEmbed();
+    }
+
+    function refreshEmbed() {
+      const iframe = document.getElementById('sheets-iframe');
+      const hint = document.getElementById('embed-hint');
+      if (!cfg.sheetId) {
+        iframe.src = 'about:blank';
+        hint.textContent = 'Isi Spreadsheet ID di tab Pengaturan Sheets lalu pastikan akses sheet disetel lihat-saja agar tabel tampil di sini.';
+        return;
+      }
+      const gid = cfg.gids[activeSheetPkg] ?? '0';
+      iframe.src = `https://docs.google.com/spreadsheets/d/${cfg.sheetId}/htmlembed/sheet?gid=${gid}&widget=true&headers=false`;
+      hint.textContent = `Menampilkan Paket ${activeSheetPkg} (gid=${gid}). ${cfg.note || ''}`;
+    }
+
+    function populateSelects() {
+      const opts = PACKAGES.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+      document.getElementById('kunci-pkg-select').innerHTML = opts;
+      document.getElementById('ed-pkg').innerHTML = opts;
+      populateEditorQuestions();
+    }
+
+    function renderKunci() {
+      const pid = Number(document.getElementById('kunci-pkg-select').value || PACKAGES[0]?.id || 1);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('kunci-list').innerHTML = pkg.questions.map((q, i) => `
+        <div class="p-4 rounded-2xl bg-krem/60 border border-emas/30 space-y-1">
+          <p class="text-xs font-extrabold text-terakota">Soal ${i + 1} • Kunci: ${letters[q.ans]}</p>
+          <p class="text-sm font-bold">${q.q}</p>
+          <p class="text-xs text-sogan/80"><strong>Pembahasan:</strong> ${q.exp}</p>
+        </div>
+      `).join('');
+    }
+
+    function populateEditorQuestions() {
+      const pid = Number(document.getElementById('ed-pkg').value || PACKAGES[0]?.id || 1);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      document.getElementById('ed-pkg-title').value = pkg.title;
+      document.getElementById('ed-pkg-level').value = pkg.level;
+      document.getElementById('ed-pkg-desc').value = pkg.desc;
+      document.getElementById('ed-q').innerHTML = pkg.questions.map((_, i) => `<option value="${i}">Soal ${i + 1}</option>`).join('');
+      loadQuestionToEditor();
+    }
+
+    function updatePkgMeta() {
+      const pid = Number(document.getElementById('ed-pkg').value);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      pkg.title = document.getElementById('ed-pkg-title').value.trim() || pkg.title;
+      pkg.level = document.getElementById('ed-pkg-level').value;
+      pkg.desc = document.getElementById('ed-pkg-desc').value.trim();
+      saveBankLocal();
+      document.getElementById('stat-bank').textContent = 'Custom Lokal';
+      const opts = PACKAGES.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${p.title}</option>`).join('');
+      document.getElementById('ed-pkg').innerHTML = opts;
+      document.getElementById('kunci-pkg-select').innerHTML = opts;
+    }
+
+    function loadQuestionToEditor() {
+      const pid = Number(document.getElementById('ed-pkg').value);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg || pkg.questions.length === 0) return;
+      const qIdx = Number(document.getElementById('ed-q').value || 0);
+      const q = pkg.questions[qIdx] || pkg.questions[0];
+      document.getElementById('ed-text').value = q.q;
+      q.opts.forEach((opt, i) => { document.getElementById('ed-opt-' + i).value = opt; });
+      document.getElementById('ed-ans').value = String(q.ans);
+      document.getElementById('ed-exp').value = q.exp;
+      document.getElementById('ed-status').textContent = '';
+    }
+
+    function saveEditedQuestion(e) {
+      e.preventDefault();
+      const pid = Number(document.getElementById('ed-pkg').value);
+      const qIdx = Number(document.getElementById('ed-q').value);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      pkg.questions[qIdx] = {
+        q: document.getElementById('ed-text').value.trim(),
+        opts: [0, 1, 2, 3].map(i => document.getElementById('ed-opt-' + i).value.trim()),
+        ans: Number(document.getElementById('ed-ans').value),
+        exp: document.getElementById('ed-exp').value.trim()
+      };
+      saveBankLocal();
+      document.getElementById('stat-bank').textContent = 'Custom Lokal';
+      document.getElementById('ed-status').textContent = '✓ Soal tersimpan lokal.';
+      renderKunci();
+    }
+
+    function addNewQuestion() {
+      const pid = Number(document.getElementById('ed-pkg').value);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      pkg.questions.push({
+        q: 'Tulis pertanyaan baru di sini...',
+        opts: ['Opsi A', 'Opsi B', 'Opsi C', 'Opsi D'],
+        ans: 0,
+        exp: 'Tulis pembahasan di sini.'
+      });
+      saveBankLocal();
+      populateEditorQuestions();
+      document.getElementById('ed-q').value = String(pkg.questions.length - 1);
+      loadQuestionToEditor();
+      document.getElementById('ed-status').textContent = '✓ Soal baru ditambahkan.';
+    }
+
+    function deleteCurrentQuestion() {
+      const pid = Number(document.getElementById('ed-pkg').value);
+      const pkg = PACKAGES.find(p => p.id === pid);
+      if (!pkg) return;
+      if (pkg.questions.length <= 1) {
+        alert('Minimal harus ada 1 soal di dalam paket.');
+        return;
+      }
+      if (!confirm('Hapus soal ini dari paket? Nilai lama di Google Sheets tetap aman.')) return;
+      const qIdx = Number(document.getElementById('ed-q').value);
+      pkg.questions.splice(qIdx, 1);
+      saveBankLocal();
+      populateEditorQuestions();
+      renderKunci();
+      document.getElementById('ed-status').textContent = '✓ Soal dihapus.';
+    }
+
+    function addNewPackage() {
+      const nextId = PACKAGES.length > 0 ? Math.max(...PACKAGES.map(p => p.id)) + 1 : 1;
+      PACKAGES.push({
+        id: nextId,
+        title: `Paket ${nextId}: Paket Latihan Baru`,
+        level: 'Menengah',
+        desc: 'Paket soal tambahan. Tab Google Sheets akan otomatis terbuat saat siswa pertama menyelesaikan paket ini.',
+        questions: [
+          { q: `Soal pertama Paket ${nextId}`, opts: ['Opsi A', 'Opsi B', 'Opsi C', 'Opsi D'], ans: 0, exp: 'Pembahasan singkat.' }
+        ]
+      });
+      if (cfg.gids[nextId] === undefined) cfg.gids[nextId] = '0';
+      localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
+      saveBankLocal();
+      initDashboard();
+      document.getElementById('ed-pkg').value = String(nextId);
+      populateEditorQuestions();
+    }
+
+    function deleteCurrentPackage() {
+      if (PACKAGES.length <= 1) {
+        alert('Minimal harus ada 1 paket.');
+        return;
+      }
+      const pid = Number(document.getElementById('ed-pkg').value);
+      if (!confirm(`Hapus Paket ${pid} dari tampilan web? Tab dan nilai siswa di Google Sheets TIDAK ikut terhapus.`)) return;
+      PACKAGES = PACKAGES.filter(p => p.id !== pid);
+      saveBankLocal();
+      initDashboard();
+    }
+
+    function resetBankDefault() {
+      if (!confirm('Kembalikan bank soal ke 60 soal bawaan?')) return;
+      localStorage.removeItem(STORAGE_BANK);
+      PACKAGES = structuredClone(DEFAULT_PACKAGES);
+      initDashboard();
+      document.getElementById('cloud-sync-msg').textContent = 'Bank soal dikembalikan ke bawaan.';
+    }
+
+    function exportBankJson() {
+      const text = JSON.stringify(PACKAGES, null, 2);
+      navigator.clipboard?.writeText(text).then(() => {
+        document.getElementById('ed-status').textContent = '✓ JSON disalin ke clipboard.';
+      });
+    }
+
+    function syncBankToCloud() {
+      const msg = document.getElementById('cloud-sync-msg');
+      msg.textContent = '⏳ Mengirim bank soal ke Google Sheets (tab BankSoal)...';
+      fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveBankSoal', bank: PACKAGES })
+      })
+      .then(() => {
+        msg.textContent = '✓ Permintaan simpan terkirim ke tab "BankSoal" di Google Sheets. Pastikan Kode.gs versi upgrade sudah di-deploy ulang.';
+      })
+      .catch(() => {
+        msg.textContent = '✕ Gagal mengirim ke cloud. Periksa koneksi internet.';
+      });
+    }
+
+    function fetchBankFromCloud(showAlert = false) {
+      const msg = document.getElementById('cloud-sync-msg');
+      if (showAlert && msg) msg.textContent = '⏳ Menarik bank soal terbaru dari cloud...';
+      fetch(`${GOOGLE_SHEETS_WEB_APP_URL}?action=getBankSoal`)
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) {
+            PACKAGES = res.data;
+            saveBankLocal();
+            if (teacherUnlocked) initDashboard();
+            if (showAlert && msg) msg.textContent = '✓ Bank soal berhasil disinkronkan dari cloud.';
+          } else if (showAlert && msg) {
+            msg.textContent = 'ℹ Belum ada bank soal custom di cloud (menggunakan lokal/bawaan).';
+          }
+        })
+        .catch(() => {
+          if (showAlert && msg) msg.textContent = '✕ Gagal menarik dari cloud (tetap aman memakai bank soal lokal/bawaan).';
+        });
+    }
+
+    function loadSettingsForm() {
+      document.getElementById('cfg-kkm').value = cfg.kkm;
+      document.getElementById('cfg-sheet-id').value = cfg.sheetId;
+      document.getElementById('cfg-note').value = cfg.note || '';
+      document.getElementById('cfg-gids').innerHTML = PACKAGES.map(p => `
+        <div>
+          <label class="block text-[11px] font-bold mb-1">gid Paket ${p.id}</label>
+          <input type="text" id="gid-${p.id}" value="${cfg.gids[p.id] ?? '0'}" class="w-full px-2.5 py-1.5 rounded-lg border border-emas/40 text-xs" />
+        </div>
+      `).join('');
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      cfg.kkm = Number(document.getElementById('cfg-kkm').value || 75);
+      cfg.sheetId = document.getElementById('cfg-sheet-id').value.trim();
+      cfg.note = document.getElementById('cfg-note').value.trim();
+      PACKAGES.forEach(p => {
+        const el = document.getElementById('gid-' + p.id);
+        if (el) cfg.gids[p.id] = el.value.trim() || '0';
+      });
+      localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
+      initDashboard();
+      alert('Pengaturan berhasil disimpan.');
+    }
+
+    // Inisialisasi awal
+    updateHeaderBadge();
+    fetchBankFromCloud(false);
+    if (studentData && studentData.nama && studentData.kelas && studentData.absen) {
+      showPortalView();
+    }
+  </script>
+</body>
+</html>

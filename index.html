@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahan Ajar Interaktif: Relasi dan Fungsi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            sogan: '#3E2723',
+            'sogan-dark': '#2A1815',
+            indigo: '#1B3B5F',
+            'indigo-dark': '#122842',
+            terakota: '#A63A3A',
+            emas: '#C59B27',
+            'emas-light': '#E5C76B',
+            krem: '#FAF6F0',
+            'krem-dark': '#F2E9DC',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      background-image: linear-gradient(rgba(250, 246, 240, 0.90), rgba(250, 246, 240, 0.90)), url('images (1).jpg');
+      background-size: 280px auto;
+      background-repeat: repeat;
+      background-attachment: fixed;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Ornamen halus Batik Jlamprang pada Hero */
+    .jlamprang-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C59B27' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Cpath d='M30 0v12M30 48v12M0 30h12M48 30h12M8.79 8.79l8.48 8.48M42.73 42.73l8.48 8.48M51.21 8.79l-8.48 8.48M17.27 42.73l-8.48 8.48'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-krem text-sogan font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- FLOATING MENU BUTTON (POJOK KANAN ATAS) -->
+  <div class="fixed top-3 right-3 z-50">
+    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-sogan/95 hover:bg-sogan-dark text-krem shadow-lg border border-emas/60 focus:outline-none backdrop-blur-sm transition" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <!-- Dropdown Menu Menurun ke Bawah -->
+    <div id="mobile-menu" class="hidden absolute right-0 mt-2 w-56 bg-sogan-dark border border-emas/40 rounded-xl shadow-2xl px-2 py-2 space-y-1">
+      <button onclick="switchTab('beranda'); toggleMobileMenu()" data-tab="beranda" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium bg-indigo text-white">Beranda</button>
+      <button onclick="switchTab('buku'); toggleMobileMenu()" data-tab="buku" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-krem/80 hover:bg-sogan">Buku Materi</button>
+      <button onclick="switchTab('video'); toggleMobileMenu()" data-tab="video" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-krem/80 hover:bg-sogan">Video Interaktif</button>
+      <button onclick="switchTab('lab'); toggleMobileMenu()" data-tab="lab" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-krem/80 hover:bg-sogan">Lab Fungsi</button>
+      <button onclick="switchTab('lumi'); toggleMobileMenu()" data-tab="lumi" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-krem/80 hover:bg-sogan">Latihan Soal</button>
+      <button onclick="switchTab('ulangan'); toggleMobileMenu()" data-tab="ulangan" class="nav-btn-mobile block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-krem/80 hover:bg-sogan">Ulangan</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow w-full">
+
+    <!-- ==================== 1. TAB BERANDA ==================== -->
+    <section id="tab-beranda" class="tab-content active w-full px-2 sm:px-4 lg:px-6 py-5 sm:py-8 space-y-6 sm:space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-sogan rounded-2xl p-5 sm:p-10 text-krem shadow-xl border border-emas/40 relative overflow-hidden">
+        <div class="absolute inset-0 jlamprang-pattern pointer-events-none"></div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3 mb-5 sm:mb-0 sm:absolute sm:top-6 sm:right-16 z-20 bg-krem/10 backdrop-blur-sm border border-emas/40 rounded-xl px-3 py-2 w-fit">
+          <img src="logo unikal.jpg" alt="Logo Universitas Pekalongan" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain bg-white p-0.5 shadow" />
+          <span class="font-heading font-semibold text-xs sm:text-sm text-krem leading-tight">FKIP Universitas Pekalongan</span>
+        </div>
+
+        <div class="max-w-3xl relative z-10 space-y-4 sm:pt-2">
+          <span class="inline-block bg-emas/20 text-emas-light border border-emas/50 text-xs font-semibold px-3 py-1 rounded-full tracking-wide">
+            Bahan Ajar Digital Interaktif
+          </span>
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold leading-tight">
+            Memahami Konsep <span class="text-emas-light italic">Relasi dan Fungsi</span> Secara Kontekstual
+          </h1>
+          <p class="text-krem/85 text-sm sm:text-base leading-relaxed">
+            Pelajari hubungan antarhimpunan, cara penyajiannya, hingga penerapan fungsi dalam kehidupan sehari-hari melalui modul ajar, buku digital, video pembelajaran, latihan soal interaktif, dan ulangan.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="switchTab('buku')" class="bg-emas hover:bg-emas-light text-sogan-dark font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 text-sm">
+              Mulai Belajar
+              <span>→</span>
+            </button>
+            <button onclick="switchTab('lumi')" class="bg-white/10 hover:bg-white/20 border border-emas/40 text-krem font-medium px-5 py-2.5 rounded-xl transition text-sm">
+              Langsung ke Latihan Soal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tujuan Pembelajaran & Alur Belajar -->
+      <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-2xl border border-emas/35 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-sogan text-emas-light flex items-center justify-center border border-emas/50 shadow-sm shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8" stroke-opacity="0.6"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/>
+              </svg>
+            </span>
+            <h2 class="font-heading text-lg font-bold text-sogan">Tujuan Pembelajaran</h2>
+          </div>
+          <ul class="space-y-2.5 text-sm text-sogan/80 list-disc pl-5">
+            <li>Menjelaskan pengertian <strong class="text-sogan">relasi</strong> dan <strong class="text-sogan">fungsi (pemetaan)</strong> dari dua himpunan yang berkaitan dengan kehidupan sehari-hari.</li>
+            <li>Menyajikan relasi dan fungsi menggunakan <strong class="text-sogan">diagram panah</strong>, <strong class="text-sogan">himpunan pasangan berurutan</strong>, dan <strong class="text-sogan">diagram Kartesius</strong>.</li>
+            <li>Menentukan <strong class="text-sogan">domain</strong> (daerah asal), <strong class="text-sogan">kodomain</strong> (daerah kawan), dan <strong class="text-sogan">range</strong> (daerah hasil) dari suatu fungsi.</li>
+            <li>Menyelesaikan masalah kontekstual yang berkaitan dengan nilai dan rumus fungsi.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white/95 p-4 sm:p-6 rounded-2xl border border-emas/35 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-terakota text-emas-light flex items-center justify-center border border-emas/50 shadow-sm shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 12c0-3 2.5-5.5 5.5-5.5S19 9 19 12s-4 2-7 0z"/>
+                <path d="M12 12c0 3-2.5 5.5-5.5 5.5S5 15 5 12s4-2 7 0z"/>
+                <path d="M12 12c-3 0-5.5-2.5-5.5-5.5S9 5 12 5s2 4 0 7z"/>
+                <path d="M12 12c3 0 5.5 2.5 5.5 5.5S15 19 12 19s-2-4 0-7z"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+              </svg>
+            </span>
+            <h2 class="font-heading text-lg font-bold text-sogan">Alur Belajar di Website Ini</h2>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div onclick="switchTab('buku')" class="p-3 rounded-xl bg-krem hover:bg-krem-dark border border-emas/30 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-sogan">1. Baca Buku Materi</p>
+                <p class="text-xs text-sogan/65">Pahami konsep dasar dan contoh soal terstruktur</p>
+              </div>
+              <span class="text-terakota font-bold">→</span>
+            </div>
+            <div onclick="switchTab('video')" class="p-3 rounded-xl bg-krem hover:bg-krem-dark border border-emas/30 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-sogan">2. Simak Video Interaktif</p>
+                <p class="text-xs text-sogan/65">Visualisasi konsep dan pertanyaan refleksi</p>
+              </div>
+              <span class="text-terakota font-bold">→</span>
+            </div>
+            <div onclick="switchTab('lab')" class="p-3 rounded-xl bg-krem hover:bg-krem-dark border border-emas/30 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-sogan">3. Lab Fungsi</p>
+                <p class="text-xs text-sogan/65">Eksperimen seret &amp; pasangkan diagram panah secara langsung</p>
+              </div>
+              <span class="text-terakota font-bold">→</span>
+            </div>
+            <div onclick="switchTab('lumi')" class="p-3 rounded-xl bg-krem hover:bg-krem-dark border border-emas/30 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-sogan">4. Uji Pemahaman (Latihan Soal)</p>
+                <p class="text-xs text-sogan/65">Latihan interaktif dengan umpan balik langsung</p>
+              </div>
+              <span class="text-terakota font-bold">→</span>
+            </div>
+            <div onclick="switchTab('ulangan')" class="p-3 rounded-xl bg-krem hover:bg-krem-dark border border-emas/30 cursor-pointer transition flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-sogan">5. Ulangan</p>
+                <p class="text-xs text-sogan/65">Evaluasi akhir untuk mengukur penguasaan materi</p>
+              </div>
+              <span class="text-terakota font-bold">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TAB BUKU MATERI ==================== -->
+    <section id="tab-buku" class="tab-content w-full">
+      <div class="w-full h-screen min-h-[650px] bg-krem-dark overflow-hidden relative">
+        <iframe src="buku.html" class="w-full h-full border-0 block" title="Buku Materi Relasi dan Fungsi" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TAB VIDEO PEMBELAJARAN ==================== -->
+    <section id="tab-video" class="tab-content w-full py-6 px-2 sm:px-4 pb-20">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="space-y-3">
+          <div class="w-full min-h-[260px] sm:min-h-[420px] lg:min-h-[520px] aspect-video bg-sogan-dark rounded-xl overflow-hidden shadow relative border border-emas/30">
+            <iframe 
+              class="w-full h-full border-0 block"
+              src="https://drive.google.com/file/d/1V6xZx7T4JzpTDLIZc7lGn2sJD0-9aUNk/preview" 
+              title="Video Pembelajaran Relasi dan Fungsi"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="flex justify-end">
+            <a href="https://drive.google.com/file/d/1V6xZx7T4JzpTDLIZc7lGn2sJD0-9aUNk/view?usp=drive_link"
+               target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold text-indigo hover:text-terakota hover:underline">
+              Buka di Google Drive jika pemutar HP macet ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-krem/95 border border-emas/40 shadow-sm space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-sogan text-emas-light flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                </svg>
+              </span>
+              <h3 class="font-heading font-bold text-sogan text-base">Poin Fokus Menyimak</h3>
+            </div>
+            <ul class="text-xs sm:text-sm text-sogan/85 space-y-2 list-disc pl-5">
+              <li>Perhatikan perbedaan syarat antara relasi biasa dan fungsi.</li>
+              <li>Amati cara membaca pasangan berurutan dari diagram panah.</li>
+              <li>Catat cara menentukan daerah hasil (<em>range</em>) dari grafik.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-100/95 border border-slate-300 shadow-sm space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-terakota text-emas-light flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+                </svg>
+              </span>
+              <h3 class="font-heading font-bold text-indigo text-base">Cek Pemahaman Cepat</h3>
+            </div>
+            
+            <div class="bg-white rounded-xl p-3.5 border border-emas/35">
+              <p class="text-xs sm:text-sm font-semibold text-sogan">1. Apakah setiap fungsi pasti merupakan relasi?</p>
+              <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs text-terakota font-semibold hover:underline">
+                Lihat Pembahasan
+              </button>
+              <p id="ans-1" class="hidden mt-2 text-xs text-sogan/80 border-t border-emas/20 pt-2">
+                <strong>Ya.</strong> Fungsi adalah bentuk khusus dari relasi yang memiliki syarat tambahan (setiap anggota domain punya tepat satu pasangan).
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border border-emas/35">
+              <p class="text-xs sm:text-sm font-semibold text-sogan">2. Bolehkah dua anggota domain berbeda memiliki pasangan kodomain yang sama dalam suatu fungsi?</p>
+              <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs text-terakota font-semibold hover:underline">
+                Lihat Pembahasan
+              </button>
+              <p id="ans-2" class="hidden mt-2 text-xs text-sogan/80 border-t border-emas/20 pt-2">
+                <strong>Boleh.</strong> Syarat fungsi hanya mengatur anggota domain (tidak boleh bercabang dan tidak boleh kosong), sedangkan anggota kodomain boleh dipilih lebih dari satu kali.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TAB LAB FUNGSI ==================== -->
+    <section id="tab-lab" class="tab-content w-full">
+      <div class="w-full h-screen min-h-[650px] bg-krem-dark overflow-hidden relative">
+        <iframe src="lab-fungsi.html" class="w-full h-full border-0 block" title="Lab Panah Relasi dan Fungsi" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TAB LATIHAN SOAL ==================== -->
+    <section id="tab-lumi" class="tab-content w-full">
+      <div class="w-full h-screen min-h-[650px] bg-krem-dark overflow-hidden relative">
+        <iframe src="latihan-soal.html" class="w-full h-full border-0 block" title="Latihan Soal Relasi dan Fungsi" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TAB ULANGAN ==================== -->
+    <section id="tab-ulangan" class="tab-content w-full">
+      <div class="w-full h-screen min-h-[650px] bg-krem-dark overflow-hidden relative">
+        <iframe src="ulangan.html" class="w-full h-full border-0 block" title="Ulangan Relasi dan Fungsi" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOMBOL NAVIGASI MELAYANG (OPSI C: SELALU ADA & BERDEMPETAN DI POJOK KANAN BAWAH) -->
+  <div id="footer-nav-content" class="hidden fixed bottom-3 right-3 z-40 flex items-center gap-1.5">
+    <!-- Tombol navigasi diisi otomatis oleh JavaScript sesuai tab aktif -->
+  </div>
+
+  <!-- JAVASCRIPT NAVIGASI TAB & INTERAKSI -->
+  <script>
+    const footerNavMap = {
+      buku: {
+        prev: { id: 'beranda', label: '← Beranda' },
+        next: { id: 'video', label: 'Video Interaktif →' }
+      },
+      video: {
+        prev: { id: 'buku', label: '← Buku Materi' },
+        next: { id: 'lab', label: 'Lab Fungsi →' }
+      },
+      lab: {
+        prev: { id: 'video', label: '← Video Interaktif' },
+        next: { id: 'lumi', label: 'Latihan Soal →' }
+      },
+      lumi: {
+        prev: { id: 'lab', label: '← Lab Fungsi' },
+        next: { id: 'ulangan', label: 'Ulangan →' }
+      },
+      ulangan: {
+        prev: { id: 'lumi', label: '← Latihan Soal' },
+        next: { id: 'beranda', label: 'Beranda ↺' }
+      }
+    };
+
+    function updateFooter(tabId) {
+      const nav = document.getElementById('footer-nav-content');
+      const config = footerNavMap[tabId];
+
+      if (!config) {
+        nav.classList.add('hidden');
+        nav.innerHTML = '';
+        return;
+      }
+
+      nav.classList.remove('hidden');
+      nav.innerHTML = `
+        <button onclick="switchTab('${config.prev.id}')" class="px-3 py-1.5 rounded-xl border border-emas/60 bg-krem/95 text-sogan hover:bg-krem-dark text-xs font-medium shadow-lg backdrop-blur-sm transition whitespace-nowrap">
+          ${config.prev.label}
+        </button>
+        <button onclick="switchTab('${config.next.id}')" class="px-3.5 py-1.5 rounded-xl ${tabId === 'ulangan' ? 'bg-emas text-sogan-dark hover:bg-emas-light border border-sogan/20' : 'bg-indigo text-white hover:bg-indigo-dark border border-emas/50'} text-xs font-semibold shadow-lg backdrop-blur-sm transition whitespace-nowrap">
+          ${config.next.label}
+        </button>
+      `;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const target = document.getElementById('tab-' + tabId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove('text-krem/80', 'hover:bg-sogan');
+          btn.classList.add('bg-indigo', 'text-white');
+        } else {
+          btn.classList.remove('bg-indigo', 'text-white');
+          btn.classList.add('text-krem/80', 'hover:bg-sogan');
+        }
+      });
+
+      updateFooter(tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('mobile-menu');
+      const container = menu.parentElement;
+      if (!container.contains(e.target) && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    updateFooter('beranda');
+  </script>
+</body>
+</html>
